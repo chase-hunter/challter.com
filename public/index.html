@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="36 free browser tools: word counter, json formatter, qr codes, image tools, css generators and more. Everything runs on your device.">
+<meta name="description" content="51 free browser tools: typing test, dns lookup, json formatter, qr codes, image tools, games and more. Everything runs on your device.">
 <title>Challter</title>
 <meta name="theme-color" content="#0b0e12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -272,6 +273,66 @@ mark { background: var(--mark); color: var(--fg); }
 .md a { color: var(--accent); }
 .md hr { border: 0; border-top: 1px solid var(--line); }
 
+
+/* third batch: tools */
+.ttwords { min-height: 96px; font-size: 16px; line-height: 1.9; }
+.ttwords .dw { color: var(--dim); }
+.ttwords .cw { color: var(--fg); background: var(--mark); }
+.kbd { display: flex; flex-direction: column; gap: 4px; overflow-x: auto; padding-bottom: 6px; }
+.krow { display: flex; gap: 4px; }
+.key { flex: 0 0 auto; min-width: 34px; height: 32px; padding: 0 6px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--dim); font-size: 11px; }
+.key.wd { min-width: 62px; }
+.key.sp { min-width: 220px; }
+.key.hit { color: var(--fg); border-color: var(--accent); }
+.key.down { background: var(--accent); color: var(--bg); }
+.klog { min-height: 120px; }
+.pad-card { border: 1px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.pbtns { display: flex; flex-wrap: wrap; gap: 4px; }
+.pbtn { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); font-size: 11px; color: var(--dim); }
+.pbtn.hit { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.axis { display: grid; grid-template-columns: 7ch 1fr 6ch; gap: 8px; align-items: center; }
+.abar { position: relative; height: 8px; border: 1px solid var(--line); }
+.abar i { position: absolute; top: -3px; width: 3px; height: 12px; background: var(--accent); margin-left: -1px; }
+.aval { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.gcv { width: 100%; height: auto; border: 1px solid var(--line); display: block; touch-action: none; cursor: crosshair; }
+.game, .donut { overflow-x: auto; }
+.pad { margin-top: 4px; }
+.rzone { display: flex; align-items: center; justify-content: center; min-height: 220px; border: 1px solid var(--line); cursor: pointer; user-select: none; text-align: center; padding: 16px; }
+.rzone.wait { border-color: var(--del); color: var(--del); }
+.rzone.go { background: var(--add); color: var(--bg); border-color: var(--add); }
+.dnsbox { margin-bottom: 14px; }
+.raw { white-space: pre-wrap; margin-top: 4px; overflow-wrap: anywhere; }
+.bitrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 14px; }
+.bgrp { display: flex; }
+.bit { width: 1.2ch; text-align: center; }
+.bit.nb { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.bit.hb { color: var(--dim); border-bottom: 2px solid var(--line); }
+
+/* site feel */
+[hidden] { display: none !important; }
+.tbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ctl { flex-wrap: wrap; align-items: baseline; }
+select.lang { font: inherit; font-size: 13px; color: var(--dim); background: var(--bg); border: 0; border-bottom: 1px solid var(--line); max-width: 9.5ch; padding: 0; cursor: pointer; }
+select.lang:hover, select.lang:focus { color: var(--accent); outline: 0; }
+a.ent:focus-visible { outline: 0; background: var(--line); }
+.pal { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 78%, transparent); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 0; }
+.palbox { width: min(560px, 100%); background: var(--bg); border: 1px solid var(--accent); }
+.palbox input { width: 100%; font: inherit; background: none; color: var(--fg); border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; outline: 0; }
+.plist { list-style: none; margin: 0; padding: 0; max-height: 50vh; overflow: auto; }
+.plist li { display: flex; gap: 12px; padding: 6px 12px; cursor: pointer; justify-content: space-between; min-width: 0; }
+.plist li.on { background: var(--mark); }
+.plist li .h { color: var(--dim); font-size: 12px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.term { position: fixed; left: 0; right: 0; bottom: 0; z-index: 49; background: var(--bg); border-top: 1px solid var(--accent); padding: 10px max(16px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); max-height: 55vh; display: flex; flex-direction: column; }
+.twrap { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; min-height: 0; }
+.tout { overflow: auto; white-space: pre-wrap; margin: 0 0 6px; font: inherit; font-size: 13px; min-height: 80px; max-height: 38vh; overflow-wrap: anywhere; }
+.tin { display: flex; gap: 8px; align-items: baseline; }
+.tin .ps { color: var(--accent); white-space: nowrap; }
+.tin input { flex: 1; min-width: 0; font: inherit; background: none; border: 0; color: var(--fg); outline: 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 60; background: var(--bg); border: 1px solid var(--accent); padding: 6px 14px; font-size: 13px; max-width: calc(100vw - 32px); }
+[dir="rtl"] .stage, [dir="rtl"] #tree, [dir="rtl"] .tbody, [dir="rtl"] .term, [dir="rtl"] .pal { direction: ltr; }
+[dir="rtl"] .ds { unicode-bidi: plaintext; text-align: left; }
+[dir="rtl"] .tag, [dir="rtl"] .tdesc, [dir="rtl"] .ab, [dir="rtl"] .foot { direction: rtl; }
+
 @media (max-width: 620px) {
   .grid2 { grid-template-columns: 1fr; }
   a.ent, div.ent { grid-template-columns: 3ch minmax(0, 1fr); }
@@ -283,8 +344,8 @@ mark { background: var(--mark); color: var(--fg); }
   .cur.show { animation: none; }
   .l, .lab, .rule, .dot { transition: none; }
 }
+body { margin: 0; }
 </style>
-<style>body { margin: 0; } [hidden] { display: none !important; }</style>
 </head>
 <body>
 
@@ -292,9 +353,11 @@ mark { background: var(--mark); color: var(--fg); }
   <header class="bar">
     <a class="host" href="#">challter<i>.com</i></a>
     <span class="ctl">
-      <a class="t" href="#about">[about]</a>
-      <button class="t" id="replay" type="button">[replay]</button>
-      <button class="t" id="theme" type="button">[theme]</button>
+      <a class="t" href="#about" data-b="about">[about]</a>
+      <button class="t" id="replay" type="button" data-b="replay">[replay]</button>
+      <button class="t" id="color" type="button" data-b="color">[color]</button>
+      <button class="t" id="theme" type="button" data-b="theme">[theme]</button>
+      <select class="lang" id="lang"></select>
     </span>
   </header>
 
@@ -311,7 +374,7 @@ mark { background: var(--mark); color: var(--fg); }
 
   <section id="toolview" hidden></section>
 
-  <p class="foot">everything runs in your browser. nothing is uploaded. my main page is at <a href="https://chasemhunter.com" target="_blank" rel="noopener noreferrer">chasemhunter.com</a></p>
+  <p class="foot"><span data-t="everything runs in your browser. nothing is uploaded. my main page is at">everything runs in your browser. nothing is uploaded. my main page is at</span> <a href="https://chasemhunter.com" target="_blank" rel="noopener noreferrer">chasemhunter.com</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -320,7 +383,8 @@ mark { background: var(--mark); color: var(--fg); }
 (function () {
   var stage = document.getElementById('stage');
   var tag = document.getElementById('tag');
-  var TAGLINE = 'named after me, built for you, and all in one place';
+  var TAGLINE0 = 'named after me, built for you, and all in one place';
+  function TL() { return window.chTagline || TAGLINE0; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var NAMES = [
@@ -375,7 +439,7 @@ mark { background: var(--mark); color: var(--fg); }
   function showFinal() {
     run += 1;
     stage.className = 'stage drop';
-    tag.style.transition = 'none'; tag.style.opacity = 1; tag.textContent = TAGLINE;
+    tag.style.transition = 'none'; tag.style.opacity = 1; tag.textContent = TL();
     build();
     letters.forEach(function (L) {
       L.el.classList.add('show');
@@ -439,8 +503,8 @@ mark { background: var(--mark); color: var(--fg); }
     }
     cur.classList.add('show');
     if (!(await s(350))) return;
-    for (var t = 1; t <= TAGLINE.length; t++) {
-      tag.textContent = TAGLINE.slice(0, t);
+    for (var t = 1; t <= TL().length; t++) {
+      tag.textContent = TL().slice(0, t);
       if (!(await s(32))) return;
     }
     if (!(await s(3600))) return;
@@ -468,7 +532,14 @@ mark { background: var(--mark); color: var(--fg); }
 
 /* Tools and routing */
 (function () {
-  var ctx = { id: '', n: 0, cleanups: [] };
+  var ctx = { id: '', n: 0, cleanups: [], keyLock: false };
+  var DICT = {};
+  function T(s) { return DICT[s] || s; }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('ch.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('ch.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  };
+  var pinBtn = null;
   function nid() { ctx.n += 1; return ctx.id + '-' + ctx.n; }
   function $(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1861,15 +1932,633 @@ mark { background: var(--mark); color: var(--fg); }
     kids(root, zone, info, st, prev, saveB);
   }
 
+  /* ---------- batch three: input, net, lab ---------- */
+  function lockKeys() { ctx.keyLock = true; }
+  function onDoc(ev, fn, opt) {
+    document.addEventListener(ev, fn, opt);
+    ctx.cleanups.push(function () { document.removeEventListener(ev, fn, opt); });
+  }
+  function loop(fn) {
+    var raf = 0, dead = false;
+    function f(t) { if (dead) return; fn(t); raf = requestAnimationFrame(f); }
+    raf = requestAnimationFrame(f);
+    ctx.cleanups.push(function () { dead = true; cancelAnimationFrame(raf); });
+  }
+  function every(ms, fn) {
+    var iv = setInterval(fn, ms);
+    ctx.cleanups.push(function () { clearInterval(iv); });
+    return iv;
+  }
+  function padBtns(map) {
+    var r = $('div', 'row pad');
+    Object.keys(map).forEach(function (k) {
+      var b = btn(k, function () { map[k](); });
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+      r.appendChild(b);
+    });
+    return r;
+  }
+  function doh(name, type) {
+    var q = '?name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(type);
+    var h = { headers: { Accept: 'application/dns-json' } };
+    return fetch('https://cloudflare-dns.com/dns-query' + q, h).then(function (r) {
+      if (!r.ok) throw new Error('status ' + r.status);
+      return r.json();
+    }).catch(function () {
+      return fetch('https://dns.google/resolve' + q).then(function (r) {
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      });
+    });
+  }
+  var RTYPES = { 1: 'A', 2: 'NS', 5: 'CNAME', 6: 'SOA', 15: 'MX', 16: 'TXT', 28: 'AAAA', 257: 'CAA', 33: 'SRV', 12: 'PTR' };
+  var RCODES = ['ok', 'format error', 'server failure', 'domain does not exist', 'not implemented', 'refused'];
+  function dohErr(e) { return 'could not reach the dns resolvers (' + (e && e.message ? e.message : 'blocked') + '). this tool needs a normal network connection, and some previews and strict networks block it.'; }
+  function txtJoin(d) { return String(d).replace(/"\s+"/g, '').replace(/^"|"$/g, ''); }
+
+  /* ---------- input/ ---------- */
+  function typingTest(root) {
+    var LEN = 30, words = [], idx = 0, started = 0, done = false, typedOk = 0, typedAll = 0, left = LEN;
+    var shown = $('div', 'out ttwords'), input = field('start typing here', '');
+    var stats = $('div', 'stats'), cells = {};
+    ['time', 'wpm', 'accuracy', 'best'].forEach(function (k) {
+      var c = $('div', 'stat'), v = $('span', 'v', '-'); kids(c, $('span', 'k', k), v); cells[k] = v; stats.appendChild(c);
+    });
+    var best = 0;
+    try { best = parseInt(localStorage.getItem('ch.typing') || '0', 10) || 0; } catch (e) { best = 0; }
+    cells.best.textContent = best ? best + ' wpm' : '-';
+    function fresh() {
+      words = []; for (var i = 0; i < 40; i++) words.push(WORDS[rndInt(WORDS.length)]);
+      idx = 0; started = 0; done = false; typedOk = 0; typedAll = 0; left = LEN;
+      input.value = ''; input.disabled = false; draw();
+      cells.time.textContent = LEN + 's'; cells.wpm.textContent = '-'; cells.accuracy.textContent = '-';
+    }
+    function draw() {
+      shown.innerHTML = '';
+      words.forEach(function (w, i) {
+        var s = $('span', i === idx ? 'cw' : i < idx ? 'dw' : '', w + ' ');
+        shown.appendChild(s);
+      });
+    }
+    function finish() {
+      done = true; input.disabled = true;
+      var mins = (LEN - Math.max(left, 0)) / 60 || LEN / 60;
+      var wpm = Math.round((typedOk / 5) / mins);
+      cells.wpm.textContent = String(wpm);
+      cells.accuracy.textContent = typedAll ? Math.round(typedOk / typedAll * 100) + '%' : '-';
+      if (wpm > best) { best = wpm; cells.best.textContent = wpm + ' wpm'; try { localStorage.setItem('ch.typing', String(wpm)); } catch (e) { /* ignore */ } }
+    }
+    input.addEventListener('input', function () {
+      if (done) return;
+      if (!started) started = Date.now();
+      var v = input.value;
+      if (/\s$/.test(v)) {
+        var w = v.trim(); typedAll += words[idx].length + 1;
+        if (w === words[idx]) typedOk += w.length + 1;
+        else { for (var i = 0; i < Math.min(w.length, words[idx].length); i++) if (w[i] === words[idx][i]) typedOk += 1; }
+        idx += 1; input.value = '';
+        var mins = Math.max((Date.now() - started) / 60000, 0.01);
+        cells.wpm.textContent = String(Math.round((typedOk / 5) / mins));
+        cells.accuracy.textContent = typedAll ? Math.round(typedOk / typedAll * 100) + '%' : '-';
+        if (idx >= words.length) finish(); else draw();
+      }
+    });
+    every(200, function () {
+      if (!started || done) return;
+      left = LEN - (Date.now() - started) / 1000;
+      cells.time.textContent = Math.max(0, Math.ceil(left)) + 's';
+      if (left <= 0) finish();
+    });
+    var again = btn('new test', function () { fresh(); input.focus(); });
+    var rw = $('div', 'row'); rw.appendChild(again); kids(root, stats, shown, input, rw, $('p', 'note2', 'the clock starts on your first key and runs for ' + LEN + ' seconds. wpm counts five characters as one word.'));
+    fresh();
+  }
+
+  function keyTester(root) {
+    lockKeys();
+    var ROWS = [
+      ['Escape', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'],
+      ['Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'Backspace'],
+      ['Tab', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight', 'Backslash'],
+      ['CapsLock', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote', 'Enter'],
+      ['ShiftLeft', 'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'ShiftRight'],
+      ['ControlLeft', 'MetaLeft', 'AltLeft', 'Space', 'AltRight', 'MetaRight', 'ControlRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight']
+    ];
+    var short = { Escape: 'esc', Backquote: '`', Minus: '-', Equal: '=', Backspace: 'bksp', BracketLeft: '[', BracketRight: ']', Backslash: '\\', CapsLock: 'caps', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Space: 'space', ArrowLeft: '<', ArrowRight: '>', ArrowUp: '^', ArrowDown: 'v', ShiftLeft: 'shift', ShiftRight: 'shift', ControlLeft: 'ctrl', ControlRight: 'ctrl', AltLeft: 'alt', AltRight: 'alt', MetaLeft: 'meta', MetaRight: 'meta' };
+    var kb = $('div', 'kbd'), cap = {}, seen = {};
+    ROWS.forEach(function (r) {
+      var row = $('div', 'krow');
+      r.forEach(function (c) {
+        var k = $('span', 'key' + (c === 'Space' ? ' sp' : /Shift|Enter|Backspace|Tab|Caps/.test(c) ? ' wd' : ''), short[c] || c.replace(/^Key|^Digit/, '').toLowerCase());
+        cap[c] = k; row.appendChild(k);
+      });
+      kb.appendChild(row);
+    });
+    var info = {};
+    var panel = $('div');
+    ['key', 'code', 'keyCode', 'location', 'modifiers', 'repeat', 'keys seen'].forEach(function (k) { info[k] = kv(k); panel.appendChild(info[k]); });
+    var log = $('pre', 'out klog'); log.textContent = 'press any key';
+    var lines = [];
+    function mods(e) { var m = []; if (e.ctrlKey) m.push('ctrl'); if (e.shiftKey) m.push('shift'); if (e.altKey) m.push('alt'); if (e.metaKey) m.push('meta'); return m.join(' + ') || 'none'; }
+    onDoc('keydown', function (e) {
+      e.preventDefault();
+      seen[e.code] = 1;
+      if (cap[e.code]) cap[e.code].classList.add('hit', 'down');
+      info.key.set(e.key === ' ' ? '" "' : e.key); info.code.set(e.code); info.keyCode.set(String(e.keyCode));
+      info.location.set(['standard', 'left', 'right', 'numpad'][e.location] || String(e.location));
+      info.modifiers.set(mods(e)); info.repeat.set(e.repeat ? 'yes' : 'no'); info['keys seen'].set(Object.keys(seen).length + ' distinct');
+      if (!e.repeat) { lines.unshift(e.code + '  key=' + (e.key === ' ' ? 'space' : e.key) + '  ' + (mods(e) === 'none' ? '' : mods(e))); lines = lines.slice(0, 12); log.textContent = lines.join('\n'); }
+    }, true);
+    onDoc('keyup', function (e) { e.preventDefault(); if (cap[e.code]) cap[e.code].classList.remove('down'); }, true);
+    kids(root, $('p', 'note2', 'press keys to light them up. the page swallows shortcuts here so you can test every key. keys you have pressed stay lit.'), kb, panel, log, btn('clear', function () { seen = {}; lines = []; log.textContent = 'press any key'; Object.keys(cap).forEach(function (c) { cap[c].classList.remove('hit', 'down'); }); }));
+  }
+
+  function gamepadTester(root) {
+    var status = $('p', 'note2', 'connect a controller and press any button so the browser can see it.');
+    var box = $('div'), pads = {};
+    function build(g) {
+      var w = $('div', 'pad-card');
+      var title = $('div', 'lab2', 'pad ' + g.index + ': ' + g.id);
+      var btns = $('div', 'pbtns'), bels = [];
+      for (var i = 0; i < g.buttons.length; i++) { var b = $('span', 'pbtn', String(i)); bels.push(b); btns.appendChild(b); }
+      var axes = $('div', 'paxes'), ael = [];
+      for (var j = 0; j < g.axes.length; j++) {
+        var row = $('div', 'axis'), bar = $('span', 'abar'), dot = $('i'); bar.appendChild(dot);
+        kids(row, $('span', 'lab2', 'axis ' + j), bar, $('span', 'aval', '0.00')); ael.push({ dot: dot, val: row.lastChild }); axes.appendChild(row);
+      }
+      var rumble = btn('rumble', function () {
+        var cur = (navigator.getGamepads() || [])[g.index];
+        var a = cur && (cur.vibrationActuator || (cur.hapticActuators && cur.hapticActuators[0]));
+        try { if (a && a.playEffect) a.playEffect('dual-rumble', { duration: 400, strongMagnitude: 1, weakMagnitude: 1 }); else if (a && a.pulse) a.pulse(1, 400); else rumble.textContent = 'no rumble'; } catch (e) { rumble.textContent = 'no rumble'; }
+      });
+      kids(w, title, btns, axes, rumble);
+      return { el: w, bels: bels, ael: ael };
+    }
+    function tick() {
+      var list = (navigator.getGamepads && navigator.getGamepads()) || [], any = false;
+      for (var i = 0; i < list.length; i++) {
+        var g = list[i];
+        if (!g) { if (pads[i]) { pads[i].el.remove(); delete pads[i]; } continue; }
+        any = true;
+        if (!pads[i] || pads[i].n !== g.buttons.length + ':' + g.axes.length) {
+          if (pads[i]) pads[i].el.remove();
+          pads[i] = build(g); pads[i].n = g.buttons.length + ':' + g.axes.length; box.appendChild(pads[i].el);
+        }
+        var p = pads[i];
+        g.buttons.forEach(function (b, k) {
+          p.bels[k].classList.toggle('hit', b.pressed || b.value > 0.5);
+          p.bels[k].style.opacity = String(0.35 + 0.65 * (b.value || 0));
+        });
+        g.axes.forEach(function (v, k) { p.ael[k].dot.style.left = ((v + 1) / 2 * 100) + '%'; p.ael[k].val.textContent = v.toFixed(2); });
+      }
+      status.textContent = any ? 'controller connected. everything below updates live.' : 'connect a controller and press any button so the browser can see it.';
+    }
+    loop(tick);
+    kids(root, status, box);
+  }
+
+  function asciiConverter(root) {
+    var mode = sel(['image', 'text']), set = sel(['detailed', 'simple', 'blocks', 'binary']);
+    var SETS = { detailed: ' .\'`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$', simple: ' .:-=+*#%@', blocks: ' ░▒▓█', binary: ' 01' };
+    var width = rng('width', 20, 200, 80, 1, ' chars', go), inv = chk('invert', false, go), txt = field('text for the banner', 'challter');
+    var out = outBox(), st = $('p', 'note2', 'pick an image to convert.'), src = null;
+    var zone = dropZone('drop an image here, or click to choose', 'image/*', function (f) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { src = im; URL.revokeObjectURL(u); go(); };
+      im.onerror = function () { st.textContent = 'could not read that image.'; };
+      im.src = u;
+    });
+    function lines(c, w, h) {
+      var d = c.getContext('2d').getImageData(0, 0, w, h).data, ch = SETS[set.value], o = [];
+      for (var y = 0; y < h; y++) {
+        var row = '';
+        for (var x = 0; x < w; x++) {
+          var i = (y * w + x) * 4, a = d[i + 3] / 255;
+          var l = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255 * a + (1 - a);
+          if (inv.input.checked) l = 1 - l;
+          row += ch[Math.min(ch.length - 1, Math.floor((1 - l) * ch.length))];
+        }
+        o.push(row.replace(/\s+$/, ''));
+      }
+      return o.join('\n');
+    }
+    function go() {
+      var w = parseInt(width.input.value, 10);
+      zone.hidden = mode.value !== 'image'; txt.parentNode.hidden = mode.value !== 'text';
+      var c = document.createElement('canvas'), x;
+      if (mode.value === 'image') {
+        if (!src) { out.pre.textContent = ''; return; }
+        var h = Math.max(1, Math.round(src.height / src.width * w * 0.5));
+        c.width = w; c.height = h; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(src, 0, 0, w, h);
+        out.pre.textContent = lines(c, w, h); st.textContent = w + ' by ' + h + ' characters';
+      } else {
+        var t = txt.value || ' ', fs = 64; c.width = 1400; c.height = 120; x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000'; x.font = '900 ' + fs + 'px sans-serif'; x.textBaseline = 'top'; x.fillText(t, 4, 10);
+        var tw = Math.min(c.width, Math.ceil(x.measureText(t).width) + 12), th = 90, tc = document.createElement('canvas'), ww = Math.min(w, 200), hh = Math.max(3, Math.round(th / tw * ww * 0.5));
+        tc.width = ww; tc.height = hh; var tx = tc.getContext('2d'); tx.fillStyle = '#fff'; tx.fillRect(0, 0, ww, hh); tx.drawImage(c, 0, 0, tw, th, 0, 0, ww, hh);
+        out.pre.textContent = lines(tc, ww, hh); st.textContent = 'banner text';
+      }
+    }
+    [mode, set, txt].forEach(function (e) { e.addEventListener('input', go); });
+    out.pre.style.whiteSpace = 'pre'; out.pre.style.overflowX = 'auto'; out.pre.style.fontSize = '9px'; out.pre.style.lineHeight = '1';
+    var row = $('div', 'row'); kids(row, fld('mode', mode), fld('characters', set), width, inv);
+    kids(root, row, fld('text', txt), zone, st, out);
+    go();
+  }
+
+  /* ---------- lab/ ---------- */
+  function gameOfLife(root) {
+    var W = 56, H = 34, S = 10, g = new Uint8Array(W * H), run = false, gen = 0, last = 0;
+    var cv = $('canvas', 'gcv'); cv.width = W * S; cv.height = H * S;
+    var x = cv.getContext('2d'), st = $('p', 'note2', 'click cells to draw.');
+    var spd = rng('speed', 1, 30, 10, 1, ' gen/s', function () { });
+    function col(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888'; }
+    function draw() {
+      x.fillStyle = col('--bg'); x.fillRect(0, 0, cv.width, cv.height);
+      x.fillStyle = col('--accent');
+      for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) if (g[j * W + i]) x.fillRect(i * S + 1, j * S + 1, S - 1, S - 1);
+      x.strokeStyle = col('--line'); x.beginPath();
+      for (i = 0; i <= W; i++) { x.moveTo(i * S + .5, 0); x.lineTo(i * S + .5, H * S); }
+      for (j = 0; j <= H; j++) { x.moveTo(0, j * S + .5); x.lineTo(W * S, j * S + .5); }
+      x.stroke();
+      var n = 0; for (i = 0; i < g.length; i++) n += g[i];
+      st.textContent = 'generation ' + gen + ', ' + n + ' alive' + (run ? '' : ', paused');
+    }
+    function step() {
+      var n = new Uint8Array(W * H);
+      for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) {
+        var c = 0;
+        for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) if (di || dj) c += g[((j + dj + H) % H) * W + (i + di + W) % W];
+        n[j * W + i] = (c === 3 || (c === 2 && g[j * W + i])) ? 1 : 0;
+      }
+      g = n; gen += 1;
+    }
+    function cellAt(e) { var r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * W), Math.floor((e.clientY - r.top) / r.height * H)]; }
+    var paint = -1;
+    cv.addEventListener('pointerdown', function (e) { var c = cellAt(e), k = c[1] * W + c[0]; if (k < 0 || k >= g.length) return; paint = g[k] ? 0 : 1; g[k] = paint; draw(); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) { if (paint < 0) return; var c = cellAt(e), k = c[1] * W + c[0]; if (c[0] >= 0 && c[0] < W && c[1] >= 0 && c[1] < H) { g[k] = paint; draw(); } });
+    cv.addEventListener('pointerup', function () { paint = -1; });
+    var play = btn('play', function () { run = !run; play.textContent = run ? 'pause' : 'play'; draw(); });
+    var glider = btn('glider', function () { [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].forEach(function (p) { g[(3 + p[1]) * W + 3 + p[0]] = 1; }); draw(); });
+    var rnd = btn('random', function () { for (var i = 0; i < g.length; i++) g[i] = rndInt(4) === 0 ? 1 : 0; gen = 0; draw(); });
+    var clr = btn('clear', function () { g = new Uint8Array(W * H); gen = 0; draw(); });
+    var one = btn('step', function () { step(); draw(); });
+    loop(function (t) { if (run && t - last > 1000 / parseInt(spd.input.value, 10)) { last = t; step(); draw(); } });
+    var r = $('div', 'row'); kids(r, play, one, rnd, glider, clr);
+    kids(root, r, spd, cv, st, $('p', 'note2', 'rules: a live cell with two or three neighbors survives, a dead cell with exactly three is born. the edges wrap around.'));
+    rnd.click(); gen = 0; draw();
+  }
+
+  function sortingVisualizer(root) {
+    var algo = sel(['bubble', 'insertion', 'selection', 'quick', 'merge', 'heap']);
+    var size = rng('items', 10, 120, 50, 1, '', reset), spd = rng('speed', 1, 100, 60, 1, '', function () { });
+    var cv = $('canvas', 'gcv'); cv.width = 720; cv.height = 240; var x = cv.getContext('2d');
+    var arr = [], hi = [], gen = null, cmp = 0, swp = 0, st = $('p', 'note2', '');
+    function col(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888'; }
+    function draw(sorted) {
+      var n = arr.length, w = cv.width / n;
+      x.fillStyle = col('--bg'); x.fillRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < n; i++) {
+        x.fillStyle = sorted ? col('--add') : hi.indexOf(i) >= 0 ? col('--del') : col('--accent');
+        var h = arr[i] / n * (cv.height - 6); x.fillRect(i * w + 0.5, cv.height - h, Math.max(1, w - 1), h);
+      }
+      st.textContent = algo.value + ' sort: ' + cmp + ' comparisons, ' + swp + ' writes';
+    }
+    function reset() { var n = parseInt(size.input.value, 10); arr = []; for (var i = 1; i <= n; i++) arr.push(i); for (i = n - 1; i > 0; i--) { var j = rndInt(i + 1), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } cmp = 0; swp = 0; hi = []; gen = null; draw(); }
+    function* bubble() { for (var i = 0; i < arr.length; i++) for (var j = 0; j < arr.length - i - 1; j++) { cmp++; hi = [j, j + 1]; if (arr[j] > arr[j + 1]) { var t = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = t; swp++; } yield; } }
+    function* insertion() { for (var i = 1; i < arr.length; i++) { var k = arr[i], j = i - 1; while (j >= 0 && (cmp++, arr[j] > k)) { arr[j + 1] = arr[j]; swp++; hi = [j, j + 1]; j--; yield; } arr[j + 1] = k; swp++; hi = [j + 1]; yield; } }
+    function* selection() { for (var i = 0; i < arr.length; i++) { var m = i; for (var j = i + 1; j < arr.length; j++) { cmp++; hi = [m, j]; if (arr[j] < arr[m]) m = j; yield; } var t = arr[i]; arr[i] = arr[m]; arr[m] = t; swp++; } }
+    function* quick(lo, hiI) { if (lo >= hiI) return; var p = arr[hiI], i = lo; for (var j = lo; j < hiI; j++) { cmp++; hi = [j, hiI]; if (arr[j] < p) { var t = arr[i]; arr[i] = arr[j]; arr[j] = t; swp++; i++; } yield; } var t2 = arr[i]; arr[i] = arr[hiI]; arr[hiI] = t2; swp++; yield* quick(lo, i - 1); yield* quick(i + 1, hiI); }
+    function* merge(lo, hiI) { if (lo >= hiI) return; var mid = (lo + hiI) >> 1; yield* merge(lo, mid); yield* merge(mid + 1, hiI); var a = arr.slice(lo, mid + 1), b = arr.slice(mid + 1, hiI + 1), i = 0, j = 0, k = lo; while (i < a.length || j < b.length) { if (j >= b.length || (i < a.length && (cmp++, a[i] <= b[j]))) arr[k] = a[i++]; else arr[k] = b[j++]; swp++; hi = [k]; k++; yield; } }
+    function* heap() { var n = arr.length; function* sift(sz, i) { for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < sz && (cmp++, arr[l] > arr[m])) m = l; if (r < sz && (cmp++, arr[r] > arr[m])) m = r; if (m === i) return; var t = arr[i]; arr[i] = arr[m]; arr[m] = t; swp++; hi = [i, m]; i = m; yield; } } for (var i = (n >> 1) - 1; i >= 0; i--) yield* sift(n, i); for (var e = n - 1; e > 0; e--) { var t = arr[0]; arr[0] = arr[e]; arr[e] = t; swp++; hi = [0, e]; yield; yield* sift(e, 0); } }
+    function start() { reset(); var a = algo.value; gen = a === 'bubble' ? bubble() : a === 'insertion' ? insertion() : a === 'selection' ? selection() : a === 'quick' ? quick(0, arr.length - 1) : a === 'merge' ? merge(0, arr.length - 1) : heap(); }
+    var last = 0;
+    loop(function (t) {
+      if (!gen) return;
+      var per = Math.max(1, Math.ceil(parseInt(spd.input.value, 10) / 8));
+      if (t - last < 16) return; last = t;
+      for (var i = 0; i < per; i++) { var r = gen.next(); if (r.done) { gen = null; hi = []; draw(true); return; } }
+      draw();
+    });
+    var row = $('div', 'row'); kids(row, fld('algorithm', algo), btn('sort', start), btn('shuffle', reset));
+    kids(root, row, size, spd, cv, st);
+    reset();
+  }
+
+  function mandelbrot(root) {
+    var W = 480, H = 320, cv = $('canvas', 'gcv'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d'), view = { cx: -0.6, cy: 0, w: 3.4 }, st = $('p', 'note2', '');
+    var it = rng('detail', 30, 400, 120, 10, '', draw);
+    function draw() {
+      var img = x.createImageData(W, H), max = parseInt(it.input.value, 10), h = view.w * H / W, d = img.data;
+      var ac = rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--accent')) || [77, 148, 255];
+      for (var py = 0; py < H; py++) for (var px = 0; px < W; px++) {
+        var cr = view.cx - view.w / 2 + px / W * view.w, ci = view.cy - h / 2 + py / H * h, zr = 0, zi = 0, n = 0, zr2 = 0, zi2 = 0;
+        while (n < max && zr2 + zi2 <= 4) { zi = 2 * zr * zi + ci; zr = zr2 - zi2 + cr; zr2 = zr * zr; zi2 = zi * zi; n++; }
+        var o = (py * W + px) * 4;
+        if (n === max) { d[o] = 8; d[o + 1] = 10; d[o + 2] = 14; } else { var t = Math.sqrt(n / max); d[o] = ac[0] * t; d[o + 1] = ac[1] * t; d[o + 2] = ac[2] * t; }
+        d[o + 3] = 255;
+      }
+      x.putImageData(img, 0, 0);
+      st.textContent = 'center ' + view.cx.toFixed(6) + ', ' + view.cy.toFixed(6) + '  zoom ' + (3.4 / view.w).toFixed(1) + 'x. click to zoom in, shift click to zoom out.';
+    }
+    cv.addEventListener('click', function (e) {
+      var r = cv.getBoundingClientRect(), h = view.w * H / W;
+      view.cx = view.cx - view.w / 2 + (e.clientX - r.left) / r.width * view.w;
+      view.cy = view.cy - h / 2 + (e.clientY - r.top) / r.height * h;
+      view.w *= e.shiftKey ? 2.5 : 0.4; draw();
+    });
+    kids(root, it, cv, st, btn('reset view', function () { view = { cx: -0.6, cy: 0, w: 3.4 }; draw(); }));
+    draw();
+  }
+
+  function asciiDonut(root) {
+    var pre = $('pre', 'out donut'), A = 0, B = 0;
+    var spd = rng('speed', 0, 10, 4, 1, '', function () { });
+    var cols = 80, rows = 30;
+    loop(function () {
+      var s = parseInt(spd.input.value, 10) / 100;
+      A += s * 1.0; B += s * 0.5;
+      var b = new Array(cols * rows).fill(' '), z = new Array(cols * rows).fill(0);
+      var cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+      for (var j = 0; j < 6.28; j += 0.07) {
+        var ct = Math.cos(j), st = Math.sin(j);
+        for (var i = 0; i < 6.28; i += 0.02) {
+          var sp = Math.sin(i), cp = Math.cos(i), h = ct + 2, D = 1 / (sp * h * sA + st * cA + 5), t = sp * h * cA - st * sA;
+          var X = Math.floor(cols / 2 + 30 * D * (cp * h * cB - t * sB)), Y = Math.floor(rows / 2 + 15 * D * (cp * h * sB + t * cB));
+          var o = X + cols * Y, N = Math.floor(8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB));
+          if (Y > 0 && Y < rows && X > 0 && X < cols && D > z[o]) { z[o] = D; b[o] = '.,-~:;=!*#$@'[N > 0 ? N : 0]; }
+        }
+      }
+      var out = []; for (var r = 0; r < rows; r++) out.push(b.slice(r * cols, (r + 1) * cols).join(''));
+      pre.textContent = out.join('\n');
+    });
+    pre.style.whiteSpace = 'pre'; pre.style.overflowX = 'auto'; pre.style.lineHeight = '1.05'; pre.style.fontSize = '11px';
+    kids(root, spd, pre, $('p', 'note2', 'a spinning torus drawn with only text, the classic one. set speed to 0 to freeze it.'));
+  }
+
+  function asciiSnake(root) {
+    lockKeys();
+    var W = 30, H = 16, snake, dir, nd, food, score, over, started, best = 0;
+    try { best = parseInt(localStorage.getItem('ch.snake') || '0', 10) || 0; } catch (e) { best = 0; }
+    var pre = $('pre', 'out game'), st = $('p', 'note2', '');
+    function reset() { snake = [[8, 8], [7, 8], [6, 8]]; dir = [1, 0]; nd = dir; score = 0; over = false; started = false; place(); draw(); }
+    function place() { do { food = [rndInt(W), rndInt(H)]; } while (snake.some(function (s) { return s[0] === food[0] && s[1] === food[1]; })); }
+    function draw() {
+      var rows = [];
+      rows.push('+' + new Array(W + 1).join('-') + '+');
+      for (var y = 0; y < H; y++) {
+        var r = '|';
+        for (var x = 0; x < W; x++) {
+          var c = ' ';
+          if (food[0] === x && food[1] === y) c = '*';
+          snake.forEach(function (s, i) { if (s[0] === x && s[1] === y) c = i === 0 ? '@' : 'o'; });
+          r += c;
+        }
+        rows.push(r + '|');
+      }
+      rows.push('+' + new Array(W + 1).join('-') + '+');
+      pre.textContent = rows.join('\n');
+      st.textContent = 'score ' + score + '   best ' + best + (over ? '   game over, press space' : !started ? '   press an arrow key or wasd to start' : '');
+    }
+    function turn(dx, dy) { if (over) return; if (dx === -dir[0] && dy === -dir[1]) return; nd = [dx, dy]; started = true; }
+    function tick() {
+      if (!started || over) return;
+      dir = nd; var h = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+      if (h[0] < 0 || h[1] < 0 || h[0] >= W || h[1] >= H || snake.some(function (s) { return s[0] === h[0] && s[1] === h[1]; })) {
+        over = true; if (score > best) { best = score; try { localStorage.setItem('ch.snake', String(best)); } catch (e) { /* ignore */ } } draw(); return;
+      }
+      snake.unshift(h);
+      if (h[0] === food[0] && h[1] === food[1]) { score += 1; place(); } else snake.pop();
+      draw();
+    }
+    var K = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] };
+    onDoc('keydown', function (e) {
+      var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (K[k]) { e.preventDefault(); turn(K[k][0], K[k][1]); }
+      else if (k === ' ') { e.preventDefault(); if (over) reset(); }
+    });
+    var iv = setInterval(tick, 110); ctx.cleanups.push(function () { clearInterval(iv); });
+    pre.style.whiteSpace = 'pre'; pre.style.overflowX = 'auto'; pre.style.lineHeight = '1.15';
+    kids(root, pre, st, padBtns({ up: function () { turn(0, -1); }, left: function () { turn(-1, 0); }, down: function () { turn(0, 1); }, right: function () { turn(1, 0); }, restart: reset }));
+    reset();
+  }
+
+  function asciiPong(root) {
+    lockKeys();
+    var W = 60, H = 20, PH = 5, py, ay, bx, by, vx, vy, ps, as, up = 0, down = 0, paused = true;
+    var pre = $('pre', 'out game'), st = $('p', 'note2', '');
+    function serve(dirn) { bx = W / 2; by = H / 2; vx = 0.7 * dirn; vy = (rndInt(2) ? 1 : -1) * (0.15 + rndInt(30) / 100); }
+    function reset() { py = ay = H / 2 - PH / 2; ps = as = 0; serve(1); paused = true; draw(); }
+    function draw() {
+      var g = []; for (var y = 0; y < H; y++) { g.push(new Array(W).fill(' ')); g[y][W >> 1] = y % 2 ? ' ' : ':'; }
+      for (var i = 0; i < PH; i++) { var a = Math.round(py) + i, b = Math.round(ay) + i; if (g[a]) g[a][1] = '#'; if (g[b]) g[b][W - 2] = '#'; }
+      var yy = Math.round(by), xx = Math.round(bx); if (g[yy] && xx >= 0 && xx < W) g[yy][xx] = 'O';
+      pre.textContent = '+' + new Array(W + 1).join('-') + '+\n' + g.map(function (r) { return '|' + r.join('') + '|'; }).join('\n') + '\n+' + new Array(W + 1).join('-') + '+';
+      st.textContent = 'you ' + ps + '   cpu ' + as + (paused ? '   press space to serve, w and s or the arrows to move' : '');
+    }
+    function tick() {
+      if (paused) return;
+      py = Math.max(0, Math.min(H - PH, py + (down - up) * 1.0));
+      var c = ay + PH / 2 - 0.5; ay = Math.max(0, Math.min(H - PH, ay + (by > c + 1 ? 0.5 : by < c - 1 ? -0.5 : 0)));
+      bx += vx; by += vy;
+      if (by < 0) { by = 0; vy = -vy; } if (by > H - 1) { by = H - 1; vy = -vy; }
+      if (bx <= 2 && vx < 0 && by >= py - 0.5 && by <= py + PH - 0.5) { vx = Math.min(1.4, -vx * 1.06); vy += (by - (py + PH / 2 - 0.5)) * 0.12; bx = 2; }
+      if (bx >= W - 3 && vx > 0 && by >= ay - 0.5 && by <= ay + PH - 0.5) { vx = Math.max(-1.4, -vx * 1.06); vy += (by - (ay + PH / 2 - 0.5)) * 0.12; bx = W - 3; }
+      if (bx < 0) { as += 1; paused = true; serve(1); }
+      if (bx > W - 1) { ps += 1; paused = true; serve(-1); }
+      draw();
+    }
+    var iv = setInterval(tick, 60); ctx.cleanups.push(function () { clearInterval(iv); });
+    onDoc('keydown', function (e) {
+      var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (k === 'w' || k === 'ArrowUp') { e.preventDefault(); up = 1; paused = false; }
+      else if (k === 's' || k === 'ArrowDown') { e.preventDefault(); down = 1; paused = false; }
+      else if (k === ' ') { e.preventDefault(); paused = false; }
+    });
+    onDoc('keyup', function (e) { var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (k === 'w' || k === 'ArrowUp') up = 0; if (k === 's' || k === 'ArrowDown') down = 0; });
+    function hold(v) { return function () { if (v < 0) { up = 1; down = 0; } else { down = 1; up = 0; } paused = false; setTimeout(function () { up = 0; down = 0; }, 140); }; }
+    pre.style.whiteSpace = 'pre'; pre.style.overflowX = 'auto'; pre.style.lineHeight = '1.15'; pre.style.fontSize = '11px';
+    kids(root, pre, st, padBtns({ up: hold(-1), down: hold(1), restart: reset }));
+    reset();
+  }
+
+  function reactionTest(root) {
+    var zone = $('div', 'rzone', 'click to start'), state = 'idle', t0 = 0, timer = 0, times = [], st = $('p', 'note2', 'five rounds. click as soon as the box turns green.');
+    var best = 0;
+    try { best = parseInt(localStorage.getItem('ch.react') || '0', 10) || 0; } catch (e) { best = 0; }
+    function setZ(cls, text) { zone.className = 'rzone ' + cls; zone.textContent = text; }
+    function summary() {
+      var avg = Math.round(times.reduce(function (a, b) { return a + b; }, 0) / times.length), mn = Math.min.apply(null, times);
+      if (!best || mn < best) { best = mn; try { localStorage.setItem('ch.react', String(mn)); } catch (e) { /* ignore */ } }
+      setZ('', 'average ' + avg + ' ms. click to go again'); st.textContent = 'rounds: ' + times.join(', ') + ' ms. best ever ' + best + ' ms.'; times = []; state = 'idle';
+    }
+    zone.addEventListener('pointerdown', function () {
+      if (state === 'idle') { state = 'wait'; setZ('wait', 'wait for green'); timer = setTimeout(function () { state = 'go'; t0 = performance.now(); setZ('go', 'click now'); }, 1000 + rndInt(3500)); }
+      else if (state === 'wait') { clearTimeout(timer); state = 'idle'; setZ('', 'too early, click to retry'); }
+      else if (state === 'go') {
+        var ms = Math.round(performance.now() - t0); times.push(ms);
+        if (times.length >= 5) { summary(); } else { state = 'idle'; setZ('', ms + ' ms. click for round ' + (times.length + 1)); st.textContent = 'rounds so far: ' + times.join(', ') + ' ms'; }
+      }
+    });
+    ctx.cleanups.push(function () { clearTimeout(timer); });
+    kids(root, zone, st);
+  }
+
+  /* ---------- net/ ---------- */
+  function dnsLookup(root) {
+    var d = field('domain name, like example.com', ''), type = sel(['A', 'AAAA', 'MX', 'TXT', 'NS', 'CNAME', 'SOA', 'CAA', 'all']);
+    var out = $('div'), st = $('p', 'note2', 'queries go straight from your browser to public resolvers over https.');
+    function clean(v) { return v.trim().replace(/^[a-z]+:\/\//i, '').replace(/[\/?#].*$/, '').replace(/\.$/, '').toLowerCase(); }
+    async function one(name, t) {
+      var j = await doh(name, t), box = $('div', 'dnsbox');
+      box.appendChild($('div', 'lab2', t + (j.Status ? '  (' + (RCODES[j.Status] || 'status ' + j.Status) + ')' : '')));
+      var ans = (j.Answer || []).filter(function (a) { return true; });
+      if (!ans.length) box.appendChild($('div', 'note2', 'no records'));
+      ans.forEach(function (a) {
+        var r = $('div', 'res'), v = $('span', 'v', a.type === 16 ? txtJoin(a.data) : a.data);
+        kids(r, $('span', 'k', (RTYPES[a.type] || a.type) + '  ' + a.TTL + 's'), v, copyBtn(function () { return v.textContent; })); box.appendChild(r);
+      });
+      return box;
+    }
+    async function go() {
+      var name = clean(d.value); out.innerHTML = '';
+      if (!name || name.indexOf('.') < 0) { st.textContent = 'enter a domain such as example.com'; return; }
+      st.textContent = 'looking up ' + name + '...';
+      var types = type.value === 'all' ? ['A', 'AAAA', 'MX', 'NS', 'TXT', 'CAA', 'SOA'] : [type.value];
+      try { for (var i = 0; i < types.length; i++) out.appendChild(await one(name, types[i])); st.textContent = 'answers for ' + name + ' from public dns'; }
+      catch (e) { st.textContent = dohErr(e); }
+    }
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    var row = $('div', 'row'); kids(row, d, type, btn('lookup', go)); d.style.flex = '1 1 200px';
+    kids(root, row, st, out);
+  }
+
+  function emailAuthCheck(root) {
+    var d = field('domain you send email from, like example.com', ''), sels = field('dkim selector (optional)', '');
+    var out = $('div'), st = $('p', 'note2', 'checks spf, dkim, dmarc and mx records through public dns.');
+    function item(label, level, text, raw) {
+      var r = $('div', 'res'), v = $('span', 'v');
+      v.appendChild($('span', level === 'ok' ? 'ok' : level === 'bad' ? 'err' : 'note2', level === 'ok' ? 'pass  ' : level === 'bad' ? 'fail  ' : 'note  '));
+      v.appendChild(document.createTextNode(text));
+      if (raw) v.appendChild($('div', 'note2 raw', raw));
+      kids(r, $('span', 'k', label), v); out.appendChild(r);
+    }
+    async function txt(name) { var j = await doh(name, 'TXT'); return (j.Answer || []).filter(function (a) { return a.type === 16; }).map(function (a) { return txtJoin(a.data); }); }
+    async function go() {
+      var name = d.value.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/^.*@/, '').replace(/[\/?#].*$/, '');
+      out.innerHTML = '';
+      if (!name || name.indexOf('.') < 0) { st.textContent = 'enter a domain such as example.com'; return; }
+      st.textContent = 'checking ' + name + '...';
+      try {
+        var mx = await doh(name, 'MX'), mxr = (mx.Answer || []).filter(function (a) { return a.type === 15; });
+        if (mxr.length) item('mx', 'ok', mxr.length + ' mail server' + (mxr.length > 1 ? 's' : ''), mxr.map(function (a) { return a.data; }).join('\n'));
+        else item('mx', 'info', 'no mx records. fine if this domain only sends mail, but it cannot receive any.');
+        var spf = (await txt(name)).filter(function (t) { return /^v=spf1\b/i.test(t); });
+        if (!spf.length) item('spf', 'bad', 'no spf record found. receivers cannot tell which servers may send for you.');
+        else if (spf.length > 1) item('spf', 'bad', 'more than one spf record. only one is allowed, so receivers treat this as an error.', spf.join('\n'));
+        else {
+          var s = spf[0], all = (s.match(/([+\-~?]?)all\b/i) || [])[1], lookups = (s.match(/\b(include:|a\b|mx\b|ptr\b|exists:|redirect=)/gi) || []).length;
+          var verdict = all === '-' ? 'ok' : all === '~' ? 'ok' : 'bad', msg = all === '-' ? 'hard fail (-all), the strictest setting' : all === '~' ? 'soft fail (~all), a common and accepted setting' : all === '+' || all === '' ? 'allows anyone to send (+all). this defeats spf.' : all === '?' ? 'neutral (?all), which gives little protection' : 'no all mechanism at the end';
+          item('spf', verdict, msg, s);
+          item('spf lookups', lookups > 10 ? 'bad' : 'ok', lookups + ' dns lookup mechanisms in the top level record (the limit is 10, nested includes count too)');
+        }
+        var dm = (await txt('_dmarc.' + name)).filter(function (t) { return /^v=dmarc1/i.test(t); });
+        if (!dm.length) item('dmarc', 'bad', 'no dmarc record at _dmarc.' + name + '. receivers have no policy to follow.');
+        else {
+          var tags = {}; dm[0].split(';').forEach(function (p) { var kv2 = p.split('='); if (kv2[1]) tags[kv2[0].trim().toLowerCase()] = kv2.slice(1).join('=').trim(); });
+          var pol = (tags.p || '').toLowerCase();
+          item('dmarc', pol === 'reject' || pol === 'quarantine' ? 'ok' : 'bad', pol === 'reject' ? 'policy is reject, the strongest setting' : pol === 'quarantine' ? 'policy is quarantine, a good step before reject' : 'policy is none, which only monitors and does not block spoofed mail', dm[0]);
+          item('dmarc reports', tags.rua ? 'ok' : 'info', tags.rua ? 'aggregate reports go to ' + tags.rua : 'no rua address, so you will not receive reports about who sends as you');
+          if (tags.pct && tags.pct !== '100') item('dmarc pct', 'info', 'policy applies to only ' + tags.pct + ' percent of mail');
+        }
+        var picks = sels.value.trim() ? [sels.value.trim()] : ['default', 'google', 'selector1', 'selector2', 'k1', 's1', 's2', 'mail', 'dkim', 'mandrill', 'smtp', 'mxvault'];
+        var found = [];
+        for (var i = 0; i < picks.length; i++) { var k = (await txt(picks[i] + '._domainkey.' + name)).filter(function (t) { return /v=DKIM1|p=/i.test(t); }); if (k.length) found.push(picks[i]); }
+        if (found.length) item('dkim', 'ok', 'key found for selector ' + found.join(', '));
+        else item('dkim', 'info', sels.value.trim() ? 'no key at that selector.' : 'none of the common selectors matched. your provider may use a custom one. type it above to test it.');
+        st.textContent = 'results for ' + name;
+      } catch (e) { out.innerHTML = ''; st.textContent = dohErr(e); }
+    }
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    var row = $('div', 'row'); kids(row, d, sels, btn('check', go)); d.style.flex = '2 1 220px'; sels.style.flex = '1 1 140px';
+    kids(root, row, st, out);
+  }
+
+  function subnetVisualizer(root) {
+    var cidr = field('like 192.168.1.0/24', '192.168.1.0/24'), split = sel(['no split', '+1', '+2', '+3', '+4', '+5', '+6']), test = field('is this ip inside? like 192.168.1.77', '');
+    var out = $('div'), bits = $('div', 'bits'), subs = $('pre', 'out'), st = $('p', 'note2', '');
+    function ip2n(s) { var p = s.trim().split('.'); if (p.length !== 4) return null; var n = 0; for (var i = 0; i < 4; i++) { if (!/^\d{1,3}$/.test(p[i]) || +p[i] > 255) return null; n = n * 256 + +p[i]; } return n; }
+    function n2ip(n) { return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); }
+    function maskOf(p) { return p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0; }
+    function go() {
+      out.innerHTML = ''; bits.innerHTML = ''; subs.textContent = '';
+      var m = cidr.value.trim().match(/^([\d.]+)\s*\/\s*(\d{1,2})$/), ip = m && ip2n(m[1]), p = m && +m[2];
+      if (!m || ip === null || p > 32) { st.textContent = 'enter an ipv4 address and prefix, like 10.0.0.0/16'; return; }
+      st.textContent = '';
+      var mask = maskOf(p), net = (ip & mask) >>> 0, bc = (net | (~mask >>> 0)) >>> 0, total = Math.pow(2, 32 - p);
+      var hosts = p >= 31 ? (p === 31 ? 2 : 1) : total - 2, first = p >= 31 ? net : net + 1, last = p >= 31 ? bc : bc - 1;
+      var cls = (ip >>> 24) < 128 ? 'A' : (ip >>> 24) < 192 ? 'B' : (ip >>> 24) < 224 ? 'C' : (ip >>> 24) < 240 ? 'D (multicast)' : 'E (reserved)';
+      var priv = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.)/.test(n2ip(ip)) ? 'private or reserved' : 'public';
+      [['network', n2ip(net) + '/' + p], ['netmask', n2ip(mask)], ['wildcard', n2ip(~mask >>> 0)], ['broadcast', n2ip(bc)], ['first host', n2ip(first)], ['last host', n2ip(last)], ['usable hosts', total === 1 ? '1' : hosts.toLocaleString()], ['total addresses', total.toLocaleString()], ['class', cls + ', ' + priv]].forEach(function (r) {
+        var x = res(r[0]); x.set(r[1]); out.appendChild(x);
+      });
+      var row = $('div', 'bitrow'), nbits = ip.toString(2).padStart(32, '0');
+      for (var o = 0; o < 4; o++) {
+        var g = $('span', 'bgrp');
+        for (var b = 0; b < 8; b++) { var i = o * 8 + b; g.appendChild($('span', 'bit ' + (i < p ? 'nb' : 'hb'), nbits[i])); }
+        row.appendChild(g);
+      }
+      kids(bits, $('div', 'lab2', 'network bits (blue) and host bits (dim)'), row);
+      var add = parseInt(split.value.replace('+', ''), 10) || 0;
+      if (add && p + add <= 32) {
+        var cnt = Math.pow(2, add), size = Math.pow(2, 32 - p - add), L = [];
+        for (var k = 0; k < Math.min(cnt, 64); k++) L.push(n2ip(net + k * size) + '/' + (p + add) + (size > 2 ? '   ' + n2ip(net + k * size + 1) + ' - ' + n2ip(net + k * size + size - 2) : ''));
+        subs.textContent = cnt + ' subnets of /' + (p + add) + (cnt > 64 ? ' (first 64 shown)' : '') + '\n' + L.join('\n');
+      }
+      var t = test.value.trim();
+      if (t) { var tn = ip2n(t); st.textContent = tn === null ? 'that test address is not valid' : (tn & mask) >>> 0 === net ? t + ' is inside this network' : t + ' is outside this network'; st.className = tn !== null && (tn & mask) >>> 0 === net ? 'note2 ok' : 'note2'; }
+    }
+    [cidr, split, test].forEach(function (e) { e.addEventListener('input', go); });
+    var row = $('div', 'row'); kids(row, fld('network', cidr), fld('split into', split), fld('membership test', test));
+    kids(root, row, out, bits, subs, st, $('p', 'note2', 'ipv4 only. all math runs in your browser.'));
+    go();
+  }
+
+  function breachCheck(root) {
+    var pw = field('type a password to test', '', 'password'), show = chk('show', false, function () { pw.type = show.input.checked ? 'text' : 'password'; });
+    var out = $('div', 'big'), st = $('p', 'note2', 'only the first five characters of the password hash leave your browser. the password and the rest of the hash never do.');
+    function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase(); }
+    async function go() {
+      if (!pw.value) { out.textContent = ''; return; }
+      out.textContent = 'checking...'; out.className = 'big';
+      try {
+        var h = hex(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw.value))), pre = h.slice(0, 5), suf = h.slice(5);
+        var r = await fetch('https://api.pwnedpasswords.com/range/' + pre, { headers: { 'Add-Padding': 'true' } });
+        if (!r.ok) throw new Error('status ' + r.status);
+        var t = await r.text(), n = 0;
+        t.split(/\r?\n/).forEach(function (l) { var p = l.split(':'); if (p[0] === suf) n = parseInt(p[1], 10) || 0; });
+        if (n > 0) { out.textContent = 'seen ' + n.toLocaleString() + ' times in known breaches'; out.className = 'big err'; st.textContent = 'do not use this password anywhere. attackers try leaked passwords first.'; }
+        else { out.textContent = 'not found in known breaches'; out.className = 'big ok'; st.textContent = 'that is good, though it does not prove the password is strong. use the password generator for a fresh one.'; }
+      } catch (e) { out.textContent = ''; st.textContent = 'could not reach the breach service (' + (e && e.message ? e.message : 'blocked') + '). this tool needs a normal network connection.'; st.className = 'note2'; }
+    }
+    pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    var row = $('div', 'row'); kids(row, pw, show, btn('check', go)); pw.style.flex = '1 1 200px';
+    kids(root, row, out, st);
+  }
+
   /* ---------- registry ---------- */
   var CATS = [
     { id: 'writing', label: 'writing/' },
     { id: 'dev', label: 'dev/' },
     { id: 'design', label: 'design/' },
+    { id: 'net', label: 'net/' },
     { id: 'security', label: 'security/' },
     { id: 'media', label: 'media/' },
     { id: 'files', label: 'files/' },
-    { id: 'everyday', label: 'everyday/' }
+    { id: 'input', label: 'input/' },
+    { id: 'everyday', label: 'everyday/' },
+    { id: 'lab', label: 'lab/' }
   ];
   var TOOLS = [
     { id: 'word-counter', cat: 'writing', desc: 'words, characters and reading time', keys: 'count length essay', fn: wordCounter },
@@ -1907,18 +2596,33 @@ mark { background: var(--mark); color: var(--fg); }
     { id: 'tip-splitter', cat: 'everyday', desc: 'tip and split a bill', keys: 'restaurant dinner', fn: tipSplitter },
     { id: 'compound-interest', cat: 'everyday', desc: 'see how savings grow over time', keys: 'investing savings loan finance', fn: compoundInterest },
     { id: 'business-calcs', cat: 'everyday', desc: 'margin, markup and break even', keys: 'profit price pricing shop', fn: businessCalcs },
-    { id: 'aspect-ratio', cat: 'everyday', desc: 'ratios and resize dimensions', keys: 'video screen image size 16:9', fn: aspectRatio }
+    { id: 'aspect-ratio', cat: 'everyday', desc: 'ratios and resize dimensions', keys: 'video screen image size 16:9', fn: aspectRatio },
+    { id: 'typing-test', cat: 'input', desc: 'test your typing speed and accuracy', keys: 'wpm keyboard speed practice', fn: typingTest },
+    { id: 'key-tester', cat: 'input', desc: 'see every key your keyboard sends', keys: 'keyboard switch ghosting keycode', fn: keyTester },
+    { id: 'gamepad-tester', cat: 'input', desc: 'check buttons, sticks and rumble', keys: 'controller joystick drift xbox playstation', fn: gamepadTester },
+    { id: 'ascii-converter', cat: 'media', desc: 'turn images and text into ascii art', keys: 'banner picture text art', fn: asciiConverter },
+    { id: 'dns-lookup', cat: 'net', desc: 'look up the dns records of a domain', keys: 'mx txt nameserver a record domain', fn: dnsLookup },
+    { id: 'email-auth-check', cat: 'net', desc: 'check spf, dkim and dmarc for a domain', keys: 'email spoofing deliverability spam', fn: emailAuthCheck },
+    { id: 'subnet-visualizer', cat: 'net', desc: 'cidr math and a bit by bit view', keys: 'ip network netmask subnet calculator', fn: subnetVisualizer },
+    { id: 'breach-check', cat: 'security', desc: 'see if a password has leaked', keys: 'pwned leak hibp compromised', fn: breachCheck },
+    { id: 'game-of-life', cat: 'lab', desc: 'conway game of life, draw and watch', keys: 'cellular automaton toy', fn: gameOfLife },
+    { id: 'sorting-visualizer', cat: 'lab', desc: 'watch sorting algorithms work', keys: 'bubble quick merge heap algorithm', fn: sortingVisualizer },
+    { id: 'mandelbrot', cat: 'lab', desc: 'zoom into the mandelbrot set', keys: 'fractal math zoom', fn: mandelbrot },
+    { id: 'ascii-snake', cat: 'lab', desc: 'snake, drawn in text', keys: 'game arcade', fn: asciiSnake },
+    { id: 'ascii-pong', cat: 'lab', desc: 'pong against the computer', keys: 'game arcade paddle', fn: asciiPong },
+    { id: 'ascii-donut', cat: 'lab', desc: 'a spinning text donut', keys: 'torus 3d animation', fn: asciiDonut },
+    { id: 'reaction-test', cat: 'lab', desc: 'how fast are your reflexes', keys: 'reflex speed game ms', fn: reactionTest }
   ];
   function aboutPage(root) {
     var main = $('div', 'mainsite');
     var a = $('a', 'mainlink', 'chasemhunter.com');
     a.href = 'https://chasemhunter.com'; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    kids(main, $('div', 'lab2', 'my main page'), a, $('div', 'note2', 'my portfolio and everything about my work lives there. this site is just the toolbox.'));
+    kids(main, $('div', 'lab2', T('my main page')), a, $('div', 'note2', T('my portfolio and everything about my work lives there. this site is just the toolbox.')));
     function p(t) { return $('p', 'ab', t); }
     kids(root, main,
-      p('challter.com is a small set of free tools that run in your browser. nothing is uploaded and nothing needs an account.'),
-      p('The name is my full name folded together: cha from Chase, all from Marshall, ter from Hunter.'),
-      p('I am Chase Hunter, a senior IT specialist in Atlanta, Georgia. Outside of work I build keyboards, run a homelab and ride bikes.'));
+      p(T('challter.com is a small set of free tools that run in your browser. nothing is uploaded and nothing needs an account.')),
+      p(T('The name is my full name folded together: cha from Chase, all from Marshall, ter from Hunter.')),
+      p(T('I am Chase Hunter, a senior IT specialist in Atlanta, Georgia. Outside of work I build keyboards, run a homelab and ride bikes.')));
     [['github', 'https://github.com/chase-hunter'], ['linkedin', 'https://www.linkedin.com/in/chase-hunter-b47572235/']].forEach(function (l) {
       var r = $('div', 'res'), v = $('span', 'v'), k = $('a', null, l[1].replace('https://', '').replace(/\/$/, ''));
       k.href = l[1]; k.target = '_blank'; k.rel = 'noopener noreferrer'; v.appendChild(k);
@@ -1937,30 +2641,49 @@ mark { background: var(--mark); color: var(--fg); }
   var hero = document.getElementById('hero'), hub = document.getElementById('hub'), view = document.getElementById('toolview');
   var replay = document.getElementById('replay'), find = document.getElementById('find');
 
-  function match(x, q) { return !q || (x.id + ' ' + x.desc + ' ' + (x.keys || '')).toLowerCase().indexOf(q) !== -1; }
+  function match(x, q) { return !q || (x.id + ' ' + x.desc + ' ' + T(x.desc) + ' ' + (x.keys || '')).toLowerCase().indexOf(q) !== -1; }
+  function toolById(id) { return TOOLS.filter(function (x) { return x.id === id; })[0]; }
+  function pins() { return store.get('pins', []).filter(function (id) { return toolById(id); }); }
+  function recents() { return store.get('recent', []).filter(function (id) { return toolById(id); }); }
+  function refreshPin() {
+    if (!pinBtn) return;
+    pinBtn.textContent = '[' + T(pins().indexOf(ctx.id) >= 0 ? 'unpin' : 'pin') + ']';
+  }
+  function togglePin(id) {
+    var p = pins(), i = p.indexOf(id);
+    if (i >= 0) p.splice(i, 1); else p.push(id);
+    store.set('pins', p); refreshPin();
+    if (!hub.hidden) renderTree();
+  }
   function renderTree() {
-    var q = find.value.trim().toLowerCase(), shown = 0;
+    var q = find.value.trim().toLowerCase(), shown = 0, groups = [];
     tree.innerHTML = '';
-    var groups = CATS.map(function (c) { return { label: c.label, items: TOOLS.filter(function (x) { return x.cat === c.id && match(x, q); }), soon: false }; });
-    groups.push({ label: 'next/', items: SOON.filter(function (x) { return match(x, q); }), soon: true });
+    if (!q) {
+      var pn = pins().map(toolById), rc = recents().map(toolById).slice(0, 4);
+      if (pn.length) groups.push({ label: T('pinned') + '/', items: pn });
+      if (rc.length) groups.push({ label: T('recent') + '/', items: rc });
+    }
+    CATS.forEach(function (c) {
+      var it = TOOLS.filter(function (x) { return x.cat === c.id && match(x, q); });
+      shown += it.length; groups.push({ label: T(c.id) + '/', items: it });
+    });
+    groups.push({ label: T('next') + '/', items: SOON.filter(function (x) { return match(x, q); }), soon: true });
     groups.forEach(function (g) {
       if (!g.items.length) return;
       tree.appendChild($('p', 'dir', g.label));
       g.items.forEach(function (x, i) {
         var e = g.soon ? $('div', 'ent soon') : $('a', 'ent');
         if (!g.soon) e.href = '#' + x.id;
-        kids(e, $('span', 'br', i === g.items.length - 1 ? '└─' : '├─'), $('span', 'nm', x.id), $('span', 'ds', x.desc + (g.soon ? '  [soon]' : '')));
+        kids(e, $('span', 'br', i === g.items.length - 1 ? '└─' : '├─'), $('span', 'nm', x.id), $('span', 'ds', T(x.desc) + (g.soon ? '  [' + T('soon') + ']' : '')));
         tree.appendChild(e);
-        if (!g.soon) shown += 1;
       });
     });
-    count.textContent = shown ? shown + ' tools, all free, no sign in' : 'nothing matches that';
-    if (!shown && !tree.children.length) tree.innerHTML = '';
+    count.textContent = shown ? shown + ' ' + T('tools, all free, no sign in') : T('nothing matches that');
   }
   find.addEventListener('input', renderTree);
 
   function route() {
-    ctx.cleanups.forEach(function (f) { f(); }); ctx.cleanups = [];
+    ctx.cleanups.forEach(function (f) { f(); }); ctx.cleanups = []; ctx.keyLock = false; pinBtn = null;
     var id = location.hash.slice(1), tool = id === 'about' ? ABOUT : TOOLS.filter(function (x) { return x.id === id; })[0];
     window.scrollTo(0, 0);
     if (!tool) {
@@ -1975,15 +2698,365 @@ mark { background: var(--mark); color: var(--fg); }
     hero.hidden = true; hub.hidden = true; replay.hidden = true;
     view.hidden = false; view.innerHTML = '';
     ctx.id = tool.id; ctx.n = 0;
-    var back = $('a', 'back', '< all tools'); back.href = '#';
+    var back = $('a', 'back', T('< all tools')); back.href = '#'; back.setAttribute('data-t', '< all tools');
     var h = $('h1', 'tname'); h.appendChild(document.createTextNode(tool.id)); h.appendChild($('i', null, '/'));
-    var body = $('div', 'tbody');
-    kids(view, back, h, $('p', 'tdesc', tool.desc), body);
+    var body = $('div', 'tbody'), bar = $('div', 'tbar'), td = $('p', 'tdesc', T(tool.desc));
+    td.setAttribute('data-t', tool.desc);
+    kids(bar, back);
+    if (tool.id !== 'about') {
+      pinBtn = $('button', 't'); pinBtn.type = 'button'; pinBtn.title = 'f';
+      pinBtn.addEventListener('click', function () { togglePin(tool.id); });
+      bar.appendChild(pinBtn); refreshPin();
+      var rc = recents().filter(function (x) { return x !== tool.id; }); rc.unshift(tool.id); store.set('recent', rc.slice(0, 6));
+    }
+    kids(view, bar, h, td, body);
     tool.fn(body);
   }
+  window.CH = {
+    TOOLS: TOOLS, CATS: CATS, SOON: SOON, ctx: ctx, T: T, store: store, pins: pins, recents: recents, togglePin: togglePin,
+    setDict: function (m) { DICT = m || {}; },
+    clearRecent: function () { store.set('recent', []); },
+    rerender: function () { if (location.hash === '#about') route(); else if (!view.hidden) refreshPin(); else renderTree(); }
+  };
   window.addEventListener('hashchange', route);
   route();
 })();
+
+/* Site features: accents, command palette, terminal, keyboard navigation, language */
+(function () {
+  var CH = window.CH, T = CH.T, store = CH.store, root = document.documentElement;
+  function $(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var toast = $('div', 'toast'); toast.hidden = true; document.body.appendChild(toast);
+  var tt = 0;
+  function say(m) { toast.textContent = m; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 2200); }
+
+  /* ---------- accent colors, named after paint ---------- */
+  var ACC = [
+    ['laguna blue', '#4d94ff', '#1b62b8'],
+    ['racing green', '#2fbf71', '#11713f'],
+    ['speed yellow', '#f5c518', '#8a6400'],
+    ['guards red', '#ff5c52', '#c0281f'],
+    ['signal orange', '#ff8c42', '#b34700'],
+    ['ultraviolet', '#b38cff', '#6a3fd0'],
+    ['miami teal', '#2fd4c8', '#0a7c74'],
+    ['sakura pink', '#ff8fc0', '#c2185b']
+  ];
+  var accIdx = 0;
+  function isLight() { var t = root.getAttribute('data-theme'); return t ? t === 'light' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches); }
+  function mix(hex, base, k) {
+    var a = [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }), b = [1, 3, 5].map(function (i) { return parseInt(base.substr(i, 2), 16); });
+    return '#' + a.map(function (v, i) { return ('0' + Math.round(v * (1 - k) + b[i] * k).toString(16)).slice(-2); }).join('');
+  }
+  function paintAccent() {
+    var a = ACC[accIdx];
+    if (accIdx === 0) { root.style.removeProperty('--accent'); root.style.removeProperty('--mark'); return; }
+    var l = isLight(), c = l ? a[2] : a[1];
+    root.style.setProperty('--accent', c);
+    root.style.setProperty('--mark', l ? mix(c, '#f3f5f7', 0.8) : mix(c, '#0b0e12', 0.72));
+  }
+  function setAccent(i, quiet) {
+    accIdx = ((i % ACC.length) + ACC.length) % ACC.length; paintAccent(); store.set('accent', accIdx);
+    if (!quiet) say('color: ' + ACC[accIdx][0]);
+  }
+  function accentByName(n) { n = String(n || '').toLowerCase(); for (var i = 0; i < ACC.length; i++) if (ACC[i][0] === n || ACC[i][0].split(' ')[0] === n || String(i) === n) return i; return -1; }
+  try { new MutationObserver(paintAccent).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) { /* ignore */ }
+  try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', paintAccent); } catch (e) { /* ignore */ }
+  accIdx = Math.max(0, Math.min(ACC.length - 1, parseInt(store.get('accent', 0), 10) || 0));
+  paintAccent();
+  document.getElementById('color').addEventListener('click', function () { setAccent(accIdx + 1); });
+
+  /* ---------- offline install prompt ---------- */
+  var installEv = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEv = e; });
+  function install() {
+    if (!installEv) { say('install is offered by your browser menu on the live site'); return; }
+    installEv.prompt(); installEv = null;
+  }
+
+  /* ---------- helpers for tool actions ---------- */
+  function go(id) { location.hash = id ? '#' + id : ''; }
+  function curTool() { var h = location.hash.slice(1); return CH.TOOLS.filter(function (t) { return t.id === h; })[0] || null; }
+  function click(id) { var b = document.getElementById(id); if (b) b.click(); }
+  function setTheme(v) {
+    if (v === 'toggle') { click('theme'); return; }
+    root.setAttribute('data-theme', v);
+  }
+  function randomTool() { var t = CH.TOOLS[Math.floor(Math.random() * CH.TOOLS.length)]; go(t.id); return t.id; }
+
+  /* ---------- language ---------- */
+  var UI_EN = ['about', 'replay', 'theme', 'color', 'type to filter', '< all tools', 'nothing matches that', 'tools, all free, no sign in', 'everything runs in your browser. nothing is uploaded. my main page is at', 'named after me, built for you, and all in one place', 'my main page', 'my portfolio and everything about my work lives there. this site is just the toolbox.', 'challter.com is a small set of free tools that run in your browser. nothing is uploaded and nothing needs an account.', 'The name is my full name folded together: cha from Chase, all from Marshall, ter from Hunter.', 'I am Chase Hunter, a senior IT specialist in Atlanta, Georgia. Outside of work I build keyboards, run a homelab and ride bikes.', 'who is behind challter.com', 'pin', 'unpin', 'soon', 'language', 'pinned', 'recent', 'writing', 'dev', 'design', 'net', 'security', 'media', 'files', 'input', 'everyday', 'lab', 'next'];
+  function enList() { return UI_EN.concat(CH.TOOLS.map(function (t) { return t.desc; }), CH.SOON.map(function (t) { return t.desc; })); }
+  function dictFor(code) { var a = TR[code], l = enList(), m = {}; if (!a) return m; for (var i = 0; i < l.length; i++) if (a[i]) m[l[i]] = a[i]; return m; }
+  /* ---------- translations: 33 interface strings then 55 descriptions, same order as the English list ---------- */
+  var TR = {
+    es: ['acerca de', 'repetir', 'tema', 'color', 'escribe para filtrar', '< todas las herramientas', 'nada coincide', 'herramientas, todas gratis, sin registro', 'todo se ejecuta en tu navegador. no se sube nada. mi página principal está en', 'nombrado por mí, hecho para ti, y todo en un solo lugar', 'mi página principal', 'mi portafolio y todo sobre mi trabajo está allí. este sitio es solo la caja de herramientas.', 'challter.com es un pequeño conjunto de herramientas gratuitas que se ejecutan en tu navegador. no se sube nada y no se necesita cuenta.', 'El nombre es mi nombre completo combinado: cha de Chase, all de Marshall, ter de Hunter.', 'Soy Chase Hunter, especialista sénior en TI en Atlanta, Georgia. Fuera del trabajo armo teclados, tengo un homelab y ando en bicicleta.', 'quién está detrás de challter.com', 'fijar', 'quitar', 'pronto', 'idioma', 'fijadas', 'recientes', 'escritura', 'desarrollo', 'diseño', 'red', 'seguridad', 'medios', 'archivos', 'entrada', 'cotidiano', 'laboratorio', 'siguiente',
+      'palabras, caracteres y tiempo de lectura', 'mayúsculas, título, camel, snake y más', 'ordena, quita duplicados, invierte y mezcla líneas', 'arregla espacios, comillas y html suelto', 'extrae enlaces, correos y hashtags', 'mira qué cambió entre dos textos', 'escribe markdown y míralo renderizado', 'formatea, minimiza y valida json', 'convierte entre csv y json', 'base64, url y entidades html', 'lee el contenido de un jwt', 'prueba patrones con resaltado en vivo', 'tiempo unix a fechas y viceversa', 'uuids aleatorios versión 4', 'hex, rgb, hsl y contraste', 'revisa el texto con los estándares wcag', 'armonías de color a partir de un color', 'css lineal, radial y cónico', 'sombras suaves en capas', 'esquinas redondeadas en css', 'tamaños de fuente con una escala modular', 'hashes sha de un texto o archivo', 'contraseñas aleatorias seguras', 'frases de contraseña, ids y claves secretas', 'oculta correos, teléfonos y tarjetas en un texto', 'crea un código qr para un texto o enlace', 'convierte, redimensiona y comprime imágenes', 'recorta, gira y voltea una imagen', 'mira y borra datos exif y gps', 'descubre qué es realmente un archivo', 'longitud, peso, volumen, temperatura', 'porcentaje de, cambio porcentual', 'propina y dividir la cuenta', 'mira cómo crecen los ahorros con el tiempo', 'margen, recargo y punto de equilibrio', 'proporciones y cambio de dimensiones',
+      'prueba tu velocidad y precisión al escribir', 'mira cada tecla que envía tu teclado', 'revisa botones, palancas y vibración', 'convierte imágenes y texto en arte ascii', 'consulta los registros dns de un dominio', 'revisa spf, dkim y dmarc de un dominio', 'cálculo cidr y vista bit a bit', 'mira si una contraseña se ha filtrado', 'el juego de la vida de conway', 'mira cómo trabajan los algoritmos de ordenamiento', 'acércate al conjunto de mandelbrot', 'la serpiente, dibujada con texto', 'pong contra el ordenador', 'una dona giratoria de texto', 'qué tan rápidos son tus reflejos',
+      'une, divide y gira pdfs', 'recorta y convierte video', 'extrae texto de imágenes', 'recorta el fondo de las imágenes'],
+    fr: ['à propos', 'rejouer', 'thème', 'couleur', 'tapez pour filtrer', '< tous les outils', 'aucun résultat', 'outils, tous gratuits, sans inscription', 'tout fonctionne dans votre navigateur. rien n\'est envoyé. ma page principale est sur', 'porte mon nom, conçu pour vous, et tout au même endroit', 'ma page principale', 'mon portfolio et tout ce qui concerne mon travail s\'y trouve. ce site n\'est que la boîte à outils.', 'challter.com est un petit ensemble d\'outils gratuits qui fonctionnent dans votre navigateur. rien n\'est envoyé et aucun compte n\'est nécessaire.', 'Le nom est mon nom complet fondu en un : cha de Chase, all de Marshall, ter de Hunter.', 'Je suis Chase Hunter, spécialiste informatique senior à Atlanta, en Géorgie. En dehors du travail, je construis des claviers, je gère un homelab et je fais du vélo.', 'qui est derrière challter.com', 'épingler', 'retirer', 'bientôt', 'langue', 'épinglés', 'récents', 'écriture', 'dev', 'design', 'réseau', 'sécurité', 'médias', 'fichiers', 'saisie', 'quotidien', 'labo', 'à venir',
+      'mots, caractères et temps de lecture', 'majuscules, titre, camel, snake et plus', 'trier, dédoublonner, inverser et mélanger des lignes', 'corrige espaces, guillemets et html parasite', 'extrait liens, e-mails et hashtags', 'voir ce qui a changé entre deux textes', 'écrivez du markdown, voyez le rendu', 'formater, minifier et valider du json', 'convertir entre csv et json', 'base64, url et entités html', 'lire le contenu d\'un jwt', 'testez des motifs avec surlignage en direct', 'temps unix vers dates et inversement', 'uuid version 4 aléatoires', 'hex, rgb, hsl et contraste', 'vérifier un texte selon les normes wcag', 'harmonies de couleurs à partir d\'une couleur', 'css linéaire, radial et conique', 'ombres portées douces et superposées', 'coins arrondis en css', 'tailles de police selon une échelle modulaire', 'hachages sha d\'un texte ou d\'un fichier', 'mots de passe aléatoires solides', 'phrases secrètes, identifiants et clés secrètes', 'masquer e-mails, téléphones et cartes dans un texte', 'créer un code qr pour un texte ou un lien', 'convertir, redimensionner et compresser des images', 'rogner, pivoter et retourner une image', 'voir et supprimer les données exif et gps', 'découvrez ce qu\'est vraiment un fichier', 'longueur, poids, volume, température', 'pourcentage de, variation en pourcentage', 'pourboire et partage d\'addition', 'voyez comment l\'épargne grandit avec le temps', 'marge, majoration et seuil de rentabilité', 'ratios et redimensionnement',
+      'testez votre vitesse et précision de frappe', 'voyez chaque touche envoyée par votre clavier', 'testez boutons, sticks et vibration', 'transformez images et texte en art ascii', 'consultez les enregistrements dns d\'un domaine', 'vérifiez spf, dkim et dmarc d\'un domaine', 'calcul cidr et vue bit par bit', 'vérifiez si un mot de passe a fuité', 'le jeu de la vie de conway', 'regardez les algorithmes de tri à l\'œuvre', 'zoomez dans l\'ensemble de mandelbrot', 'le serpent, dessiné en texte', 'pong contre l\'ordinateur', 'un donut tournant en texte', 'quelle est la vitesse de vos réflexes',
+      'fusionner, diviser et pivoter des pdf', 'couper et convertir une vidéo', 'extraire du texte d\'images', 'détourer l\'arrière-plan des images'],
+    de: ['über', 'wiederholen', 'Design', 'Farbe', 'tippen zum Filtern', '< alle Werkzeuge', 'nichts gefunden', 'Werkzeuge, alle kostenlos, ohne Anmeldung', 'alles läuft in deinem Browser. nichts wird hochgeladen. meine Hauptseite ist', 'nach mir benannt, für dich gebaut, und alles an einem Ort', 'meine Hauptseite', 'mein Portfolio und alles über meine Arbeit findest du dort. diese Seite ist nur der Werkzeugkasten.', 'challter.com ist eine kleine Sammlung kostenloser Werkzeuge, die in deinem Browser laufen. nichts wird hochgeladen und kein Konto ist nötig.', 'Der Name ist mein voller Name, ineinandergefaltet: cha von Chase, all von Marshall, ter von Hunter.', 'Ich bin Chase Hunter, Senior-IT-Spezialist in Atlanta, Georgia. Außerhalb der Arbeit baue ich Tastaturen, betreibe ein Homelab und fahre Rad.', 'wer hinter challter.com steckt', 'anheften', 'lösen', 'bald', 'Sprache', 'angeheftet', 'zuletzt', 'schreiben', 'entwickeln', 'Design', 'Netz', 'Sicherheit', 'Medien', 'Dateien', 'Eingabe', 'Alltag', 'Labor', 'demnächst',
+      'Wörter, Zeichen und Lesezeit', 'Groß, Titel, camel, snake und mehr', 'Zeilen sortieren, entdoppeln, umkehren und mischen', 'Leerzeichen, Anführungszeichen und lose html reparieren', 'Links, E-Mails und Hashtags herausziehen', 'sehen, was sich zwischen zwei Texten geändert hat', 'markdown schreiben, gerendert ansehen', 'json formatieren, verkleinern und prüfen', 'zwischen csv und json umwandeln', 'base64, url und html-Entitäten', 'den Inhalt eines jwt lesen', 'Muster mit Live-Hervorhebung testen', 'Unix-Zeit in Datum und zurück', 'zufällige uuids der Version 4', 'hex, rgb, hsl und Kontrast', 'Text gegen wcag-Standards prüfen', 'Farbharmonien aus einer Farbe', 'lineares, radiales und konisches css', 'weiche, geschichtete Schatten', 'abgerundete Ecken als css', 'Schriftgrößen aus einer modularen Skala', 'sha-Hashes von Text oder Datei', 'starke zufällige Passwörter', 'Passphrasen, IDs und geheime Schlüssel', 'E-Mails, Telefonnummern und Karten im Text verbergen', 'qr-Code für Text oder Link erstellen', 'Bilder umwandeln, skalieren und komprimieren', 'Bild zuschneiden, drehen und spiegeln', 'exif- und gps-Daten ansehen und entfernen', 'herausfinden, was eine Datei wirklich ist', 'Länge, Gewicht, Volumen, Temperatur', 'Prozent von, prozentuale Änderung', 'Trinkgeld und Rechnung teilen', 'sehen, wie Ersparnisse mit der Zeit wachsen', 'Marge, Aufschlag und Break-even', 'Seitenverhältnisse und Größen ändern',
+      'teste Tippgeschwindigkeit und Genauigkeit', 'sieh jede Taste, die deine Tastatur sendet', 'Tasten, Sticks und Vibration prüfen', 'Bilder und Text in ascii-Kunst verwandeln', 'dns-Einträge einer Domain abfragen', 'spf, dkim und dmarc einer Domain prüfen', 'cidr-Rechnung und Bit-für-Bit-Ansicht', 'prüfen, ob ein Passwort geleakt wurde', 'Conways Spiel des Lebens', 'Sortieralgorithmen bei der Arbeit zusehen', 'in die Mandelbrot-Menge zoomen', 'Snake, in Text gezeichnet', 'Pong gegen den Computer', 'ein rotierender Text-Donut', 'wie schnell sind deine Reflexe',
+      'pdfs zusammenfügen, teilen und drehen', 'Video kürzen und umwandeln', 'Text aus Bildern holen', 'Bildhintergründe freistellen'],
+    pt: ['sobre', 'repetir', 'tema', 'cor', 'digite para filtrar', '< todas as ferramentas', 'nada encontrado', 'ferramentas, todas grátis, sem cadastro', 'tudo roda no seu navegador. nada é enviado. minha página principal é', 'com o meu nome, feito para você, e tudo em um só lugar', 'minha página principal', 'meu portfólio e tudo sobre o meu trabalho está lá. este site é só a caixa de ferramentas.', 'challter.com é um pequeno conjunto de ferramentas gratuitas que rodam no seu navegador. nada é enviado e nenhuma conta é necessária.', 'O nome é meu nome completo combinado: cha de Chase, all de Marshall, ter de Hunter.', 'Eu sou Chase Hunter, especialista sênior em TI em Atlanta, Geórgia. Fora do trabalho, monto teclados, mantenho um homelab e ando de bicicleta.', 'quem está por trás do challter.com', 'fixar', 'desafixar', 'em breve', 'idioma', 'fixadas', 'recentes', 'escrita', 'dev', 'design', 'rede', 'segurança', 'mídia', 'arquivos', 'entrada', 'dia a dia', 'laboratório', 'próximas',
+      'palavras, caracteres e tempo de leitura', 'maiúsculas, título, camel, snake e mais', 'ordene, remova duplicatas, inverta e embaralhe linhas', 'corrige espaços, aspas e html solto', 'extrai links, e-mails e hashtags', 'veja o que mudou entre dois textos', 'escreva markdown e veja renderizado', 'formate, minifique e valide json', 'converta entre csv e json', 'base64, url e entidades html', 'leia o conteúdo de um jwt', 'teste padrões com destaque ao vivo', 'tempo unix para datas e vice-versa', 'uuids aleatórios versão 4', 'hex, rgb, hsl e contraste', 'confira o texto com os padrões wcag', 'harmonias de cores a partir de uma cor', 'css linear, radial e cônico', 'sombras suaves em camadas', 'cantos arredondados em css', 'tamanhos de fonte a partir de uma escala modular', 'hashes sha de um texto ou arquivo', 'senhas aleatórias fortes', 'frases-senha, ids e chaves secretas', 'esconda e-mails, telefones e cartões em um texto', 'crie um código qr para um texto ou link', 'converta, redimensione e comprima imagens', 'corte, gire e espelhe uma imagem', 'veja e remova dados exif e gps', 'descubra o que um arquivo realmente é', 'comprimento, peso, volume, temperatura', 'porcentagem de, variação percentual', 'gorjeta e divisão da conta', 'veja como a poupança cresce com o tempo', 'margem, markup e ponto de equilíbrio', 'proporções e redimensionamento',
+      'teste sua velocidade e precisão de digitação', 'veja cada tecla que seu teclado envia', 'teste botões, analógicos e vibração', 'transforme imagens e texto em arte ascii', 'consulte os registros dns de um domínio', 'verifique spf, dkim e dmarc de um domínio', 'cálculo cidr e visão bit a bit', 'veja se uma senha vazou', 'o jogo da vida de conway', 'veja os algoritmos de ordenação trabalhando', 'aproxime-se do conjunto de mandelbrot', 'a cobrinha, desenhada em texto', 'pong contra o computador', 'uma rosquinha giratória de texto', 'quão rápidos são seus reflexos',
+      'una, divida e gire pdfs', 'corte e converta vídeo', 'extraia texto de imagens', 'recorte o fundo de imagens'],
+    it: ['info', 'ripeti', 'tema', 'colore', 'scrivi per filtrare', '< tutti gli strumenti', 'nessun risultato', 'strumenti, tutti gratuiti, senza registrazione', 'tutto gira nel tuo browser. niente viene caricato. la mia pagina principale è', 'porta il mio nome, fatto per te, e tutto in un unico posto', 'la mia pagina principale', 'il mio portfolio e tutto sul mio lavoro sono lì. questo sito è solo la cassetta degli attrezzi.', 'challter.com è un piccolo insieme di strumenti gratuiti che girano nel tuo browser. niente viene caricato e non serve alcun account.', 'Il nome è il mio nome completo fuso insieme: cha da Chase, all da Marshall, ter da Hunter.', 'Sono Chase Hunter, specialista IT senior ad Atlanta, in Georgia. Fuori dal lavoro costruisco tastiere, gestisco un homelab e vado in bicicletta.', 'chi c\'è dietro challter.com', 'fissa', 'rimuovi', 'presto', 'lingua', 'fissati', 'recenti', 'scrittura', 'sviluppo', 'design', 'rete', 'sicurezza', 'media', 'file', 'input', 'quotidiano', 'laboratorio', 'prossimi',
+      'parole, caratteri e tempo di lettura', 'maiuscole, titolo, camel, snake e altro', 'ordina, deduplica, inverti e mescola righe', 'sistema spazi, virgolette e html sparso', 'estrai link, email e hashtag', 'guarda cosa è cambiato tra due testi', 'scrivi markdown e guardalo renderizzato', 'formatta, minimizza e valida json', 'converti tra csv e json', 'base64, url ed entità html', 'leggi il contenuto di un jwt', 'prova pattern con evidenziazione dal vivo', 'tempo unix in date e viceversa', 'uuid casuali versione 4', 'hex, rgb, hsl e contrasto', 'controlla il testo con gli standard wcag', 'armonie di colore a partire da un colore', 'css lineare, radiale e conico', 'ombre morbide a più livelli', 'angoli arrotondati in css', 'dimensioni dei caratteri da una scala modulare', 'hash sha di un testo o di un file', 'password casuali robuste', 'passphrase, id e chiavi segrete', 'nascondi email, telefoni e carte in un testo', 'crea un codice qr per un testo o un link', 'converti, ridimensiona e comprimi immagini', 'ritaglia, ruota e capovolgi un\'immagine', 'vedi e rimuovi i dati exif e gps', 'scopri cosa è davvero un file', 'lunghezza, peso, volume, temperatura', 'percentuale di, variazione percentuale', 'mancia e divisione del conto', 'guarda come crescono i risparmi nel tempo', 'margine, ricarico e pareggio', 'proporzioni e ridimensionamento',
+      'prova velocità e precisione di scrittura', 'guarda ogni tasto inviato dalla tastiera', 'controlla pulsanti, stick e vibrazione', 'trasforma immagini e testo in arte ascii', 'consulta i record dns di un dominio', 'controlla spf, dkim e dmarc di un dominio', 'calcolo cidr e vista bit per bit', 'scopri se una password è trapelata', 'il gioco della vita di conway', 'guarda gli algoritmi di ordinamento al lavoro', 'ingrandisci l\'insieme di mandelbrot', 'il serpente, disegnato col testo', 'pong contro il computer', 'una ciambella di testo che gira', 'quanto sono veloci i tuoi riflessi',
+      'unisci, dividi e ruota pdf', 'taglia e converti video', 'estrai testo dalle immagini', 'rimuovi lo sfondo dalle immagini'],
+    ru: ['о сайте', 'повтор', 'тема', 'цвет', 'начните вводить для поиска', '< все инструменты', 'ничего не найдено', 'инструментов, все бесплатно, без регистрации', 'всё работает в вашем браузере. ничего не загружается. моя главная страница:', 'назван в мою честь, создан для вас, и всё в одном месте', 'моя главная страница', 'моё портфолио и всё о моей работе находится там. этот сайт просто набор инструментов.', 'challter.com это небольшой набор бесплатных инструментов, которые работают в вашем браузере. ничего не загружается и аккаунт не нужен.', 'Название это моё полное имя, сложенное вместе: cha от Chase, all от Marshall, ter от Hunter.', 'Я Чейз Хантер, старший ИТ-специалист из Атланты, штат Джорджия. Вне работы я собираю клавиатуры, держу домашнюю лабораторию и катаюсь на велосипеде.', 'кто стоит за challter.com', 'закрепить', 'открепить', 'скоро', 'язык', 'закреплённые', 'недавние', 'текст', 'разработка', 'дизайн', 'сеть', 'безопасность', 'медиа', 'файлы', 'ввод', 'повседневное', 'лаборатория', 'далее',
+      'слова, символы и время чтения', 'верхний, заголовок, camel, snake и другое', 'сортировка, удаление дублей, разворот и перемешивание строк', 'исправляет пробелы, кавычки и лишний html', 'достаёт ссылки, почты и хэштеги', 'что изменилось между двумя текстами', 'пишите markdown, смотрите результат', 'форматирование, сжатие и проверка json', 'преобразование между csv и json', 'base64, url и html-сущности', 'прочитать содержимое jwt', 'проверка шаблонов с подсветкой', 'unix-время в даты и обратно', 'случайные uuid версии 4', 'hex, rgb, hsl и контраст', 'проверка текста по стандартам wcag', 'цветовые гармонии из одного цвета', 'линейный, радиальный и конический css', 'мягкие многослойные тени', 'скруглённые углы в css', 'размеры шрифтов по модульной шкале', 'sha-хэши текста или файла', 'надёжные случайные пароли', 'парольные фразы, id и секретные ключи', 'скрыть почты, телефоны и карты в тексте', 'создать qr-код для текста или ссылки', 'конвертация, изменение размера и сжатие изображений', 'обрезать, повернуть и отразить картинку', 'просмотр и удаление данных exif и gps', 'узнайте, чем файл является на самом деле', 'длина, вес, объём, температура', 'процент от, изменение в процентах', 'чаевые и разделение счёта', 'как растут сбережения со временем', 'маржа, наценка и точка безубыточности', 'пропорции и изменение размеров',
+      'проверьте скорость и точность печати', 'увидьте каждую клавишу вашей клавиатуры', 'проверка кнопок, стиков и вибрации', 'превращает картинки и текст в ascii-арт', 'dns-записи домена', 'проверка spf, dkim и dmarc домена', 'расчёт cidr и побитовый вид', 'проверьте, утёк ли пароль', 'игра жизнь конвея', 'как работают алгоритмы сортировки', 'приблизьте множество мандельброта', 'змейка, нарисованная текстом', 'понг против компьютера', 'вращающийся бублик из текста', 'насколько быстра ваша реакция',
+      'объединять, делить и поворачивать pdf', 'обрезка и конвертация видео', 'извлечение текста из изображений', 'удаление фона с изображений'],
+    ar: ['حول', 'إعادة', 'المظهر', 'اللون', 'اكتب للتصفية', '< كل الأدوات', 'لا توجد نتائج', 'أداة، كلها مجانية وبدون تسجيل', 'كل شيء يعمل في متصفحك. لا يتم رفع أي شيء. صفحتي الرئيسية هي', 'سُمّي باسمي، وبُني لك، وكل شيء في مكان واحد', 'صفحتي الرئيسية', 'أعمالي وكل ما يخص عملي موجود هناك. هذا الموقع هو صندوق الأدوات فقط.', 'challter.com مجموعة صغيرة من الأدوات المجانية التي تعمل في متصفحك. لا يتم رفع أي شيء ولا حاجة لحساب.', 'الاسم هو اسمي الكامل مدمجاً: cha من Chase و all من Marshall و ter من Hunter.', 'أنا تشيس هنتر، متخصص أول في تقنية المعلومات في أتلانتا، جورجيا. خارج العمل أصنع لوحات المفاتيح وأدير مختبراً منزلياً وأركب الدراجة.', 'من يقف وراء challter.com', 'تثبيت', 'إلغاء التثبيت', 'قريباً', 'اللغة', 'المثبتة', 'الأخيرة', 'كتابة', 'تطوير', 'تصميم', 'شبكة', 'أمان', 'وسائط', 'ملفات', 'إدخال', 'يومي', 'مختبر', 'التالي',
+      'الكلمات والأحرف ووقت القراءة', 'أحرف كبيرة وعنوان وcamel وsnake والمزيد', 'ترتيب السطور وإزالة المكرر والعكس والخلط', 'إصلاح المسافات وعلامات الاقتباس وhtml الزائد', 'استخراج الروابط والبريد والوسوم', 'اعرف ما تغير بين نصين', 'اكتب markdown وشاهده منسقاً', 'تنسيق json وتصغيره والتحقق منه', 'التحويل بين csv وjson', 'base64 وurl وكيانات html', 'قراءة محتوى jwt', 'اختبر الأنماط مع تمييز مباشر', 'وقت unix إلى تواريخ والعكس', 'معرفات uuid عشوائية من الإصدار 4', 'hex وrgb وhsl والتباين', 'افحص النص وفق معايير wcag', 'تناسقات ألوان من لون واحد', 'css خطي ودائري ومخروطي', 'ظلال ناعمة متعددة الطبقات', 'زوايا مستديرة بصيغة css', 'أحجام خطوط من مقياس متدرج', 'تجزئات sha لنص أو ملف', 'كلمات مرور عشوائية قوية', 'عبارات مرور ومعرفات ومفاتيح سرية', 'أخفِ البريد والهواتف والبطاقات في النص', 'أنشئ رمز qr لنص أو رابط', 'حوّل الصور وغيّر حجمها واضغطها', 'اقتطع الصورة وأدرها واقلبها', 'اعرض بيانات exif وgps واحذفها', 'اعرف حقيقة الملف', 'الطول والوزن والحجم ودرجة الحرارة', 'النسبة المئوية والتغير بالنسبة', 'الإكرامية وتقسيم الفاتورة', 'شاهد كيف تنمو المدخرات مع الوقت', 'الهامش والزيادة ونقطة التعادل', 'النسب وتغيير الأبعاد',
+      'اختبر سرعة ودقة الكتابة', 'شاهد كل مفتاح ترسله لوحة المفاتيح', 'افحص الأزرار والعصي والاهتزاز', 'حوّل الصور والنص إلى فن ascii', 'ابحث عن سجلات dns لنطاق', 'افحص spf وdkim وdmarc لنطاق', 'حساب cidr وعرض بت ببت', 'تحقق إن كانت كلمة مرور قد سُرّبت', 'لعبة الحياة لكونواي', 'شاهد خوارزميات الترتيب أثناء العمل', 'قرّب مجموعة ماندلبروت', 'لعبة الثعبان مرسومة بالنص', 'بونغ ضد الحاسوب', 'دونات نصية دوّارة', 'ما مدى سرعة ردود أفعالك',
+      'دمج ملفات pdf وتقسيمها وتدويرها', 'قص الفيديو وتحويله', 'استخراج النص من الصور', 'إزالة خلفيات الصور'],
+    ja: ['このサイトについて', 'もう一度', 'テーマ', '色', '入力して絞り込み', '< すべてのツール', '一致なし', '個のツール、すべて無料、登録不要', 'すべてブラウザ内で動作します。何もアップロードされません。私のメインページは', '私の名前から、あなたのために、すべてを一か所に', '私のメインページ', 'ポートフォリオと仕事に関することはすべてそちらにあります。このサイトは道具箱です。', 'challter.com はブラウザ内で動く無料ツールの小さな集まりです。何もアップロードされず、アカウントも不要です。', '名前は私のフルネームを重ねたものです。Chase の cha、Marshall の all、Hunter の ter。', '私はチェイス・ハンター、ジョージア州アトランタのシニアIT担当です。仕事以外ではキーボードを組み、ホームラボを運用し、自転車に乗っています。', 'challter.com の作者について', 'ピン留め', 'ピン解除', '近日公開', '言語', 'ピン留め', '最近', '文章', '開発', 'デザイン', 'ネット', 'セキュリティ', 'メディア', 'ファイル', '入力', '日常', 'ラボ', '次回',
+      '単語数、文字数、読む時間', '大文字、タイトル、camel、snake など', '行の並べ替え、重複削除、反転、シャッフル', '空白、引用符、余分なhtmlを整える', 'リンク、メール、ハッシュタグを抜き出す', '2つの文章の違いを見る', 'markdownを書いて表示を確認', 'jsonの整形、圧縮、検証', 'csvとjsonを相互変換', 'base64、url、html実体参照', 'jwtの中身を読む', 'ライブ表示でパターンを試す', 'unix時間と日付を相互変換', 'ランダムなバージョン4のuuid', 'hex、rgb、hsl、コントラスト', 'wcag基準で文字色を確認', '1色から配色を作る', '線形、放射状、円錐のcss', 'なめらかな重ね影', '角丸のcss', 'モジュラースケールで文字サイズを作る', '文字やファイルのshaハッシュ', '強力なランダムパスワード', 'パスフレーズ、ID、秘密鍵', '文中のメール、電話、カード番号を隠す', '文字やリンクのqrコードを作る', '画像の変換、リサイズ、圧縮', '画像の切り抜き、回転、反転', 'exifとgpsデータの確認と削除', 'ファイルの本当の種類を調べる', '長さ、重さ、体積、温度', '何パーセントか、増減率', 'チップと割り勘', '貯蓄が時間とともに増える様子を見る', '利益率、上乗せ率、損益分岐点', '比率とサイズ変更',
+      'タイピング速度と正確さを測る', 'キーボードが送るすべてのキーを見る', 'ボタン、スティック、振動を確認', '画像や文字をasciiアートに', 'ドメインのdnsレコードを調べる', 'ドメインのspf、dkim、dmarcを確認', 'cidr計算とビット表示', 'パスワードが漏えいしていないか確認', 'コンウェイのライフゲーム', 'ソートアルゴリズムの動きを見る', 'マンデルブロ集合を拡大', '文字で描くスネークゲーム', 'コンピュータと対戦するポン', '回転する文字のドーナツ', '反射神経を測る',
+      'pdfの結合、分割、回転', '動画のトリミングと変換', '画像から文字を抽出', '画像の背景を切り抜く'],
+    ko: ['소개', '다시 재생', '테마', '색상', '입력해서 필터링', '< 모든 도구', '일치하는 항목 없음', '개 도구, 모두 무료, 가입 불필요', '모든 것이 브라우저에서 실행됩니다. 아무것도 업로드되지 않습니다. 제 메인 페이지는', '내 이름을 따서, 당신을 위해 만들고, 모두 한곳에', '내 메인 페이지', '포트폴리오와 제 작업에 관한 모든 것은 그곳에 있습니다. 이 사이트는 도구 상자일 뿐입니다.', 'challter.com은 브라우저에서 실행되는 작은 무료 도구 모음입니다. 아무것도 업로드되지 않고 계정도 필요 없습니다.', '이름은 제 풀네임을 합친 것입니다. Chase의 cha, Marshall의 all, Hunter의 ter.', '저는 조지아주 애틀랜타에서 일하는 시니어 IT 전문가 체이스 헌터입니다. 일 외에는 키보드를 만들고, 홈랩을 운영하고, 자전거를 탑니다.', 'challter.com 만든 사람', '고정', '고정 해제', '곧 공개', '언어', '고정됨', '최근', '글쓰기', '개발', '디자인', '네트워크', '보안', '미디어', '파일', '입력', '일상', '실험실', '다음',
+      '단어, 글자 수, 읽는 시간', '대문자, 제목, camel, snake 등', '줄 정렬, 중복 제거, 뒤집기, 섞기', '공백, 따옴표, 불필요한 html 정리', '링크, 이메일, 해시태그 추출', '두 텍스트의 차이 보기', 'markdown을 쓰고 결과 보기', 'json 정리, 압축, 검증', 'csv와 json 변환', 'base64, url, html 엔티티', 'jwt 내용 읽기', '실시간 강조로 패턴 테스트', 'unix 시간과 날짜 변환', '무작위 버전 4 uuid', 'hex, rgb, hsl, 대비', 'wcag 기준으로 글자 대비 확인', '한 색에서 어울리는 색 조합', '선형, 방사형, 원뿔형 css', '부드러운 겹 그림자', 'css 둥근 모서리', '모듈러 스케일 글꼴 크기', '텍스트나 파일의 sha 해시', '강력한 무작위 비밀번호', '암호 문구, id, 비밀 키', '텍스트의 이메일, 전화번호, 카드번호 가리기', '텍스트나 링크의 qr 코드 만들기', '이미지 변환, 크기 조절, 압축', '이미지 자르기, 회전, 뒤집기', 'exif와 gps 데이터 보기 및 삭제', '파일의 진짜 종류 알아내기', '길이, 무게, 부피, 온도', '퍼센트 계산, 변화율', '팁과 더치페이', '저축이 시간에 따라 늘어나는 모습', '마진, 마크업, 손익분기점', '비율과 크기 조절',
+      '타자 속도와 정확도 테스트', '키보드가 보내는 모든 키 보기', '버튼, 스틱, 진동 확인', '이미지와 텍스트를 ascii 아트로', '도메인의 dns 레코드 조회', '도메인의 spf, dkim, dmarc 확인', 'cidr 계산과 비트 단위 보기', '비밀번호 유출 여부 확인', '콘웨이의 생명 게임', '정렬 알고리즘이 움직이는 모습', '만델브로 집합 확대', '텍스트로 그린 스네이크', '컴퓨터와 하는 퐁', '돌아가는 텍스트 도넛', '반응 속도 측정',
+      'pdf 병합, 분할, 회전', '동영상 자르기와 변환', '이미지에서 텍스트 추출', '이미지 배경 제거'],
+    zh: ['关于', '重播', '主题', '颜色', '输入以筛选', '< 所有工具', '没有匹配项', '个工具，全部免费，无需登录', '一切都在你的浏览器中运行，不会上传任何内容。我的主页是', '以我命名，为你而建，一切尽在一处', '我的主页', '我的作品集和与工作相关的一切都在那里。这个网站只是工具箱。', 'challter.com 是一小套在浏览器中运行的免费工具。不会上传任何内容，也不需要账号。', '这个名字是我的全名融合而成：cha 来自 Chase，all 来自 Marshall，ter 来自 Hunter。', '我是 Chase Hunter，乔治亚州亚特兰大的高级 IT 专员。工作之外，我组装键盘、搭建家庭实验室、骑自行车。', '谁做了 challter.com', '固定', '取消固定', '即将推出', '语言', '已固定', '最近', '写作', '开发', '设计', '网络', '安全', '媒体', '文件', '输入', '日常', '实验室', '下一步',
+      '字数、字符数和阅读时间', '大写、标题、camel、snake 等', '排序、去重、反转和打乱行', '修复空格、引号和多余的 html', '提取链接、邮箱和话题标签', '查看两段文字的差异', '编写 markdown 并查看渲染', '格式化、压缩和校验 json', 'csv 与 json 互转', 'base64、url 和 html 实体', '读取 jwt 内容', '实时高亮测试正则', 'unix 时间与日期互转', '随机版本 4 uuid', 'hex、rgb、hsl 与对比度', '按 wcag 标准检查文字', '由一种颜色生成配色', '线性、径向和锥形 css', '柔和的多层阴影', 'css 圆角', '按模块化比例生成字号', '文本或文件的 sha 哈希', '高强度随机密码', '口令短语、id 和密钥', '隐藏文本中的邮箱、电话和卡号', '为文本或链接生成二维码', '转换、缩放和压缩图片', '裁剪、旋转和翻转图片', '查看并清除 exif 与 gps 数据', '查明文件的真实类型', '长度、重量、体积、温度', '百分比计算与变化率', '小费与分摊账单', '看看储蓄如何随时间增长', '利润率、加价和盈亏平衡', '比例与尺寸调整',
+      '测试打字速度和准确率', '查看键盘发出的每个按键', '检查按钮、摇杆和震动', '把图片和文字变成 ascii 艺术', '查询域名的 dns 记录', '检查域名的 spf、dkim 和 dmarc', 'cidr 计算与逐位视图', '检查密码是否已泄露', '康威生命游戏', '观看排序算法运行', '放大曼德博集合', '用文字画的贪吃蛇', '与电脑对战的乒乓', '旋转的文字甜甜圈', '测试你的反应速度',
+      '合并、拆分和旋转 pdf', '裁剪并转换视频', '从图片中提取文字', '抠除图片背景']
+  };
+  var LANGS = [['en', 'English'], ['es', 'Español (Spanish)'], ['fr', 'Français (French)'], ['de', 'Deutsch (German)'], ['pt', 'Português (Portuguese)'], ['it', 'Italiano (Italian)'], ['ru', 'Русский (Russian)'], ['ja', '日本語 (Japanese)'], ['ko', '한국어 (Korean)'], ['zh', '中文 (Chinese)'], ['ar', 'العربية (Arabic)']];
+  var EXTRA = [['hi', 'हिन्दी (Hindi)'], ['bn', 'বাংলা (Bengali)'], ['ur', 'اردو (Urdu)'], ['ta', 'தமிழ் (Tamil)'], ['te', 'తెలుగు (Telugu)'], ['mr', 'मराठी (Marathi)'], ['tr', 'Türkçe (Turkish)'], ['vi', 'Tiếng Việt (Vietnamese)'], ['th', 'ไทย (Thai)'], ['id', 'Bahasa Indonesia (Indonesian)'], ['ms', 'Bahasa Melayu (Malay)'], ['fil', 'Filipino (Filipino)'], ['pl', 'Polski (Polish)'], ['nl', 'Nederlands (Dutch)'], ['sv', 'Svenska (Swedish)'], ['no', 'Norsk (Norwegian)'], ['da', 'Dansk (Danish)'], ['fi', 'Suomi (Finnish)'], ['el', 'Ελληνικά (Greek)'], ['he', 'עברית (Hebrew)'], ['cs', 'Čeština (Czech)'], ['sk', 'Slovenčina (Slovak)'], ['hu', 'Magyar (Hungarian)'], ['ro', 'Română (Romanian)'], ['bg', 'Български (Bulgarian)'], ['uk', 'Українська (Ukrainian)'], ['hr', 'Hrvatski (Croatian)'], ['sr', 'Српски (Serbian)'], ['ca', 'Català (Catalan)'], ['fa', 'فارسی (Persian)'], ['sw', 'Kiswahili (Swahili)'], ['zh-Hant', '繁體中文 (Traditional Chinese)']];
+  var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+  var curLang = 'en', machineCache = {};
+  var sel = document.getElementById('lang');
+  function fillSelect() {
+    var g1 = $('optgroup'), g2 = $('optgroup');
+    g1.label = 'built in';
+    LANGS.forEach(function (l) { var o = $('option', null, l[1]); o.value = l[0]; g1.appendChild(o); });
+    var hasT = 'Translator' in self;
+    g2.label = hasT ? 'more languages (translated on your device)' : 'more languages (needs Chrome on-device translation)';
+    EXTRA.forEach(function (l) { var o = $('option', null, l[1]); o.value = l[0]; if (!hasT) o.disabled = true; g2.appendChild(o); });
+    sel.appendChild(g1); sel.appendChild(g2);
+  }
+  async function machine(code) {
+    if (!('Translator' in self)) throw new Error('unsupported');
+    var av = await self.Translator.availability({ sourceLanguage: 'en', targetLanguage: code });
+    if (av === 'unavailable') throw new Error('unavailable');
+    var tr = await self.Translator.create({ sourceLanguage: 'en', targetLanguage: code });
+    var list = enList(), m = {};
+    for (var i = 0; i < list.length; i++) { try { m[list[i]] = await tr.translate(list[i]); } catch (e) { /* keep english */ } }
+    return m;
+  }
+  function applyStatic() {
+    [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = T(e.getAttribute('data-t')); });
+    [].forEach.call(document.querySelectorAll('[data-b]'), function (e) { e.textContent = '[' + T(e.getAttribute('data-b')) + ']'; });
+    document.getElementById('find').placeholder = T('type to filter');
+    sel.setAttribute('aria-label', T('language')); sel.title = T('language');
+    var tag = document.getElementById('tag'), old = window.chTagline || UI_EN[9], nw = T(UI_EN[9]);
+    window.chTagline = nw;
+    if (tag.textContent === old) tag.textContent = nw;
+  }
+  async function setLang(code, quiet) {
+    var map;
+    if (code === 'en') map = {};
+    else if (TR[code]) map = dictFor(code);
+    else {
+      try { if (!quiet) say('translating on your device...'); map = machineCache[code] || (machineCache[code] = await machine(code)); }
+      catch (e) { sel.value = curLang; say('on-device translation is not available for that language here, so the site stays as it is'); return false; }
+    }
+    CH.setDict(map); curLang = code; sel.value = code; store.set('lang', code);
+    root.lang = code; root.dir = RTL[code] ? 'rtl' : 'ltr';
+    applyStatic(); CH.rerender();
+    if (!quiet) say(T('language') + ': ' + (LANGS.concat(EXTRA).filter(function (l) { return l[0] === code; })[0] || [0, code])[1]);
+    return true;
+  }
+  sel.addEventListener('change', function () { setLang(sel.value); });
+  fillSelect();
+  (function init() {
+    var saved = store.get('lang', null), want = saved;
+    if (!want) { var n = (navigator.language || 'en').toLowerCase().split('-')[0]; want = TR[n] ? n : 'en'; }
+    sel.value = 'en'; window.chTagline = UI_EN[9];
+    if (want !== 'en') setLang(want, true);
+  })();
+
+  /* ---------- command palette ---------- */
+  var pal = $('div', 'pal'), box = $('div', 'palbox'), pin = document.createElement('input'), list = $('ul', 'plist');
+  pal.hidden = true; pin.type = 'text'; pin.placeholder = 'jump to a tool or run a command'; pin.autocomplete = 'off'; pin.spellcheck = false; pin.setAttribute('aria-label', 'command palette');
+  box.appendChild(pin); box.appendChild(list); pal.appendChild(box); document.body.appendChild(pal);
+  var palItems = [], palShown = [], palIdx = 0;
+  function buildItems() {
+    var a = [], t = curTool();
+    CH.TOOLS.forEach(function (x) { a.push({ l: x.id, h: T(x.desc), kw: x.id + ' ' + x.desc + ' ' + (x.keys || ''), run: function () { go(x.id); } }); });
+    a.push({ l: 'home', h: 'back to all tools', kw: 'home tools list', run: function () { go(''); } });
+    a.push({ l: 'about', h: T('who is behind challter.com'), kw: 'about me chase', run: function () { go('about'); } });
+    a.push({ l: 'surprise me', h: 'open a random tool', kw: 'random lucky', run: randomTool });
+    a.push({ l: 'toggle theme', h: 'dark and light', kw: 'dark light mode', run: function () { setTheme('toggle'); } });
+    a.push({ l: 'next color', h: 'cycle the accent color', kw: 'accent paint', run: function () { setAccent(accIdx + 1); } });
+    ACC.forEach(function (c, i) { a.push({ l: 'color: ' + c[0], h: 'accent color', kw: 'accent paint ' + c[0], run: function () { setAccent(i); } }); });
+    LANGS.concat(EXTRA).forEach(function (l) { a.push({ l: 'language: ' + l[1], h: 'change language', kw: 'language translate ' + l[1] + ' ' + l[0], run: function () { setLang(l[0]); } }); });
+    if (t) { var pinned = CH.pins().indexOf(t.id) >= 0; a.push({ l: (pinned ? 'unpin ' : 'pin ') + t.id, h: 'favorites', kw: 'favorite star pin', run: function () { CH.togglePin(t.id); say((pinned ? 'unpinned ' : 'pinned ') + t.id); } }); }
+    a.push({ l: 'open terminal', h: 'press the backtick key', kw: 'console shell command line', run: function () { openTerm(); } });
+    a.push({ l: 'replay animation', h: 'watch the name build again', kw: 'animation intro', run: function () { go(''); setTimeout(function () { click('replay'); }, 60); } });
+    a.push({ l: 'install offline app', h: 'use challter without a connection', kw: 'pwa offline install', run: install });
+    a.push({ l: 'clear recent tools', h: 'forget the recent list', kw: 'history reset', run: function () { CH.clearRecent(); CH.rerender(); say('recent list cleared'); } });
+    return a;
+  }
+  function filterPal() {
+    var q = pin.value.trim().toLowerCase(), parts = q.split(/\s+/).filter(Boolean);
+    palShown = palItems.map(function (it) {
+      var hay = (it.l + ' ' + it.h + ' ' + it.kw).toLowerCase();
+      if (!parts.every(function (p) { return hay.indexOf(p) >= 0; })) return null;
+      var l = it.l.toLowerCase(), s = !q ? 5 : l === q ? 0 : l.indexOf(q) === 0 ? 1 : l.indexOf(q) >= 0 ? 2 : 3;
+      return { it: it, s: s };
+    }).filter(Boolean).sort(function (a, b) { return a.s - b.s; }).slice(0, 12).map(function (x) { return x.it; });
+    palIdx = 0; drawPal();
+  }
+  function drawPal() {
+    list.innerHTML = '';
+    palShown.forEach(function (it, i) {
+      var li = $('li', i === palIdx ? 'on' : ''); li.appendChild($('span', null, it.l)); li.appendChild($('span', 'h', it.h));
+      li.addEventListener('mousemove', function () { if (palIdx !== i) { palIdx = i; [].forEach.call(list.children, function (c, k) { c.className = k === i ? 'on' : ''; }); } });
+      li.addEventListener('click', function () { runPal(i); });
+      list.appendChild(li);
+    });
+    if (!palShown.length) list.appendChild($('li', null, 'nothing matches'));
+  }
+  function runPal(i) { var it = palShown[i]; if (!it) return; closePal(); it.run(); }
+  function openPal() { closeTerm(); palItems = buildItems(); pin.value = ''; pal.hidden = false; filterPal(); pin.focus(); }
+  function closePal() { pal.hidden = true; }
+  pin.addEventListener('input', filterPal);
+  pin.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = Math.min(palShown.length - 1, palIdx + 1); drawPal(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = Math.max(0, palIdx - 1); drawPal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runPal(palIdx); }
+    else if (e.key === 'Escape') { e.preventDefault(); closePal(); }
+  });
+  pal.addEventListener('mousedown', function (e) { if (e.target === pal) closePal(); });
+
+  /* ---------- terminal ---------- */
+  var term = $('div', 'term'), twrap = $('div', 'twrap'), tout = $('pre', 'tout'), tin = $('div', 'tin'), tinp = document.createElement('input');
+  term.hidden = true; tinp.type = 'text'; tinp.autocomplete = 'off'; tinp.spellcheck = false; tinp.autocapitalize = 'off'; tinp.setAttribute('aria-label', 'terminal');
+  tin.appendChild($('span', 'ps', 'visitor@challter:~$')); tin.appendChild(tinp); twrap.appendChild(tout); twrap.appendChild(tin); term.appendChild(twrap); document.body.appendChild(term);
+  var hist = [], hi = 0, booted = false;
+  function out(s) { tout.textContent += (tout.textContent ? '\n' : '') + s; tout.scrollTop = tout.scrollHeight; }
+  function pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+  var started = Date.now();
+  var CMD = {
+    help: ['list commands', function () {
+      out(Object.keys(CMD).map(function (k) { return '  ' + pad(k, 10) + CMD[k][0]; }).join('\n') + '\n  type a tool name to open it. tab completes. up and down recall history.');
+    }],
+    ls: ['ls [folder]  list folders or the tools in one', function (a) {
+      if (!a[0]) { out(CH.CATS.map(function (c) { return pad(c.id + '/', 12) + CH.TOOLS.filter(function (t) { return t.cat === c.id; }).length + ' tools'; }).join('\n') + '\n' + pad('pinned/', 12) + CH.pins().length + '\n' + pad('recent/', 12) + CH.recents().length); return; }
+      var n = a[0].replace(/\/$/, ''), ids = n === 'pinned' ? CH.pins() : n === 'recent' ? CH.recents() : CH.TOOLS.filter(function (t) { return t.cat === n; }).map(function (t) { return t.id; });
+      if (!ids.length) { out('nothing in ' + n + '/'); return; }
+      out(ids.map(function (id) { var t = CH.TOOLS.filter(function (x) { return x.id === id; })[0]; return pad(id, 20) + (t ? T(t.desc) : ''); }).join('\n'));
+    }],
+    cd: ['cd [folder]  filter the home list to a folder', function (a) { var n = (a[0] || '').replace(/\/$/, ''); go(''); var f = document.getElementById('find'); f.value = n === '~' || n === '..' || !n ? '' : n; f.dispatchEvent(new Event('input')); closeTerm(); }],
+    open: ['open <tool>  go to a tool', function (a) { var t = CH.TOOLS.filter(function (x) { return x.id === (a[0] || ''); })[0]; if (!t) { out('no such tool: ' + (a[0] || '')); return; } go(t.id); closeTerm(); }],
+    cat: ['cat <tool|about>  describe something', function (a) {
+      if (a[0] === 'about') { out('challter.com. ' + T('The name is my full name folded together: cha from Chase, all from Marshall, ter from Hunter.') + '\nmain page: https://chasemhunter.com'); return; }
+      var t = CH.TOOLS.filter(function (x) { return x.id === a[0]; })[0]; out(t ? t.id + ': ' + T(t.desc) : 'cat: ' + (a[0] || '') + ': no such file');
+    }],
+    theme: ['theme [dark|light|toggle]', function (a) { var v = a[0] || 'toggle'; if (v !== 'dark' && v !== 'light' && v !== 'toggle') { out('usage: theme dark|light|toggle'); return; } setTheme(v); out('ok'); }],
+    color: ['color [name|list|next]  paint accents', function (a) {
+      if (a[0] === 'list') { out(ACC.map(function (c, i) { return (i === accIdx ? '* ' : '  ') + c[0]; }).join('\n')); return; }
+      if (!a[0] || a[0] === 'next') { setAccent(accIdx + 1, true); out('accent: ' + ACC[accIdx][0]); return; }
+      var i = accentByName(a.join(' ')); if (i < 0) { out('unknown color. try: color list'); return; } setAccent(i, true); out('accent: ' + ACC[i][0]);
+    }],
+    lang: ['lang [code|list]  change language', function (a) {
+      if (!a[0] || a[0] === 'list') { out(LANGS.concat(EXTRA).map(function (l) { return pad(l[0], 8) + l[1]; }).join('\n')); return; }
+      var ok = LANGS.concat(EXTRA).some(function (l) { return l[0] === a[0]; }); if (!ok) { out('unknown language code. try: lang list'); return; }
+      setLang(a[0], true).then(function (r) { out(r ? 'language: ' + a[0] : 'that language is not available here'); });
+    }],
+    pin: ['pin <tool>', function (a) { var id = a[0] || (curTool() || {}).id; if (!id) { out('usage: pin <tool>'); return; } if (CH.pins().indexOf(id) < 0) CH.togglePin(id); out('pinned ' + id); }],
+    unpin: ['unpin <tool>', function (a) { var id = a[0] || (curTool() || {}).id; if (!id) { out('usage: unpin <tool>'); return; } if (CH.pins().indexOf(id) >= 0) CH.togglePin(id); out('unpinned ' + id); }],
+    recent: ['show recent tools', function () { var r = CH.recents(); out(r.length ? r.join('\n') : 'nothing yet'); }],
+    random: ['open a random tool', function () { out('opening ' + randomTool()); closeTerm(); }],
+    whoami: ['who you are', function () { out('a visitor, welcome. the person behind this site is Chase Hunter, see: cat about'); }],
+    date: ['current date', function () { out(new Date().toString()); }],
+    echo: ['echo <text>', function (a) { out(a.join(' ')); }],
+    history: ['commands you have run', function () { out(hist.map(function (h, i) { return pad(i + 1, 4) + h; }).join('\n') || 'empty'); }],
+    neofetch: ['system summary', function () {
+      var logo = ['  ___ _  _   _   _    _  _____ ___ ___ ', ' / __| || | /_\\ | |  | ||_   _| __| _ \\', '| (__| __ |/ _ \\| |__| |__| | | _||   /', ' \\___|_||_/_/ \\_\\____|____|_| |___|_|_\\'];
+      out(logo.join('\n') + '\n' + ['tools   ' + CH.TOOLS.length, 'folders ' + CH.CATS.length, 'color   ' + ACC[accIdx][0], 'theme   ' + (isLight() ? 'light' : 'dark'), 'lang    ' + curLang, 'screen  ' + innerWidth + 'x' + innerHeight, 'uptime  ' + Math.round((Date.now() - started) / 1000) + 's', 'uploads none, ever'].join('\n'));
+    }],
+    install: ['install as an offline app', function () { install(); out('asked the browser to install'); }],
+    sudo: ['try it', function () { out('visitor is not in the sudoers file. this incident will be reported to nobody.'); }],
+    reset: ['clear saved pins, recents and settings', function () { ['pins', 'recent', 'accent', 'lang'].forEach(function (k) { try { localStorage.removeItem('ch.' + k); } catch (e) { /* ignore */ } }); setAccent(0, true); setLang('en', true); CH.rerender(); out('saved settings cleared'); }],
+    clear: ['clear the screen', function () { tout.textContent = ''; }],
+    exit: ['close the terminal', function () { closeTerm(); }]
+  };
+  function runLine(line) {
+    out('$ ' + line);
+    var p = line.trim().split(/\s+/), c = (p.shift() || '').toLowerCase();
+    if (!c) return;
+    if (CMD[c]) { CMD[c][1](p); return; }
+    if (CH.TOOLS.some(function (t) { return t.id === c; })) { go(c); closeTerm(); return; }
+    out(c + ': command not found. type help');
+  }
+  tinp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var v = tinp.value; tinp.value = ''; if (v.trim()) { hist.push(v); hi = hist.length; } runLine(v); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) { hi -= 1; tinp.value = hist[hi]; } }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); if (hi < hist.length - 1) { hi += 1; tinp.value = hist[hi]; } else { hi = hist.length; tinp.value = ''; } }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      var parts = tinp.value.split(/\s+/), last = parts[parts.length - 1].toLowerCase(), pool = parts.length === 1 ? Object.keys(CMD).concat(CH.TOOLS.map(function (t) { return t.id; })) : CH.TOOLS.map(function (t) { return t.id; }).concat(CH.CATS.map(function (c) { return c.id; }));
+      var m = pool.filter(function (x) { return x.indexOf(last) === 0; });
+      if (m.length === 1) { parts[parts.length - 1] = m[0]; tinp.value = parts.join(' ') + ' '; }
+      else if (m.length > 1) out(m.join('  '));
+    }
+    else if (e.key === 'Escape' || e.key === '`') { e.preventDefault(); closeTerm(); }
+  });
+  function openTerm() {
+    closePal(); term.hidden = false;
+    if (!booted) { booted = true; out('challter terminal. type help for commands.'); }
+    tinp.focus();
+  }
+  function closeTerm() { term.hidden = true; if (document.activeElement === tinp) tinp.blur(); }
+  term.addEventListener('mousedown', function () { setTimeout(function () { if (!window.getSelection().toString()) tinp.focus(); }, 0); });
+
+  /* ---------- global keys and tree navigation ---------- */
+  var find = document.getElementById('find');
+  function ents() { return [].slice.call(document.querySelectorAll('#tree a.ent')); }
+  function onHub() { return !document.getElementById('hub').hidden; }
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
+    var el = e.target, typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+    var k = e.key;
+    if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'k') { if (CH.ctx.keyLock) return; e.preventDefault(); if (pal.hidden) openPal(); else closePal(); return; }
+    if (!pal.hidden || !term.hidden || typing || e.ctrlKey || e.metaKey || e.altKey || CH.ctx.keyLock) return;
+    if (k === '/') { e.preventDefault(); openPal(); }
+    else if (k === '`') { e.preventDefault(); openTerm(); }
+    else if (k === '?') { e.preventDefault(); openTerm(); out('$ help'); CMD.help[1](); }
+    else if (k === 'Escape' && location.hash) { go(''); }
+    else if (onHub() && (k === 'ArrowDown' || k === 'j' || k === 'ArrowUp' || k === 'k')) {
+      e.preventDefault();
+      var d = (k === 'ArrowDown' || k === 'j') ? 1 : -1, list2 = ents(), i = list2.indexOf(document.activeElement);
+      i = i < 0 ? (d > 0 ? 0 : list2.length - 1) : i + d;
+      if (i < 0) { find.focus(); return; }
+      if (list2[Math.min(i, list2.length - 1)]) list2[Math.min(i, list2.length - 1)].focus();
+    }
+    else if (k === 'f') {
+      var a = document.activeElement, id = a && a.classList && a.classList.contains('ent') ? (a.getAttribute('href') || '').slice(1) : (curTool() || {}).id;
+      if (id) { CH.togglePin(id); say((CH.pins().indexOf(id) >= 0 ? 'pinned ' : 'unpinned ') + id); }
+    }
+  });
+  find.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { var l = ents(); if (l[0]) { e.preventDefault(); l[0].focus(); } }
+    else if (e.key === 'Enter') { var l2 = ents(); if (l2[0]) { e.preventDefault(); l2[0].click(); } }
+    else if (e.key === 'Escape') { find.value = ''; find.dispatchEvent(new Event('input')); find.blur(); }
+  });
+  window.CHsite = { say: say, setLang: setLang, setAccent: setAccent, openPal: openPal, openTerm: openTerm, accents: ACC, tr: TR, enList: enList, langs: LANGS };
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 </script>
 
 </body>
